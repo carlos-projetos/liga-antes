@@ -25,4 +25,4 @@ Data, versão/hash, corpus n/versão, matriz, aparelhos/navegadores, perfil resu
 
 ## Rodada piloto 01/01/2027
 
-Corpus de regressão versionado `corpus-detector.js`: 112 golpes fictícios únicos + 30 legítimas únicas (padrões de fontes oficiais; não são mensagens reais de vítimas). Matriz: golpes R107/Y5/N0; legítimas R0/Y3/N27. Script falha (exit 1) se golpe cair neutro ou legítima vermelha. Teste com idosos: depois do piloto publicado, acompanhado, com reteste em grupo separado.
+Corpus de regressão versionado `corpus-detector.js`: 136 golpes fictícios únicos + 60 legítimas únicas (padrões de fontes oficiais; não são mensagens reais de vítimas). Matriz: golpes R127/Y9/N0; legítimas R0/Y2/N58. Script falha (exit 1) se golpe cair neutro ou legítima vermelha. Teste com idosos: depois do piloto publicado, acompanhado, com reteste em grupo separado.

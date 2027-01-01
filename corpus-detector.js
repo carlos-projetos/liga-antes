@@ -30,7 +30,13 @@ golpes.push(
 'celular caiu na água, acerta 750 com o rapaz da oficina','retorno de 30% ao mês garantido, comece com 1000',
 'comprovante enviado, pode liberar a moto','instale pelo arquivo que segue','acesse caixa-atualiza[.]com e confirme',
 'me fala a senh a do banco','seu filho está com a gente, nada de polícia, deposita 5000',
-'cripto com lucro garantido, manda Pix hoje','molhou o celular, esse é outro número, manda 400');
+'cripto com lucro garantido, manda Pix hoje','molhou o celular, esse é outro número, manda 400',
+'Cuidado: banco nunca pede senha. Me informe a sua para cancelar a compra',
+'estamos com seu neto, se avisar alguém ele sofre, envie 5000','transfira para a conta de proteção agora',
+'espelha sua tela pra mim','instala aí o aplicativo que mandei','aponte a câmera para o quadradinho e autorize',
+'me fala sua palavra de acesso','confirme os algarismos que chegaram','me passa a 5enha',
+'esse contato é meu agora, passa 600 pra essa chave','benefício suspenso, confirme em inss-confirma.app',
+'não desligue, fique na linha e informe o código','sua conta foi invadida, confirme os dados no link');
 legit.push(
 'Consulta confirmada para terça às 9h','Reunião da escola amanhã às 19h','Feliz aniversário, mãe! Te amo',
 'Almoço de domingo na casa da vó','Nunca compartilhe sua senha nem código com ninguém',
