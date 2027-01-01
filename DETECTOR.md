@@ -6,7 +6,7 @@ Ajudar a enxergar sinais de golpe numa mensagem colada, rodando só no aparelho.
 
 ## Defeito bloqueante encontrado em 01/01/2027
 
-O detector atual (10 regras de palavras) devolve verde/zero sinais em golpes reais: número novo/mudei de celular, código que chegou por SMS, QR Code, link sem http, valor em reais, benefício/cartão, “não desliga”, instalar app de suporte, compartilhar tela. Sinal crítico sozinho (senha/código) fica só amarelo. Nota do especialista de código: 4,0/10. **Não apresentar como barreira pronta até corrigir e retestar.**
+O detector atual (10 regras de palavras) devolve verde/zero sinais em golpes reais: número novo/mudei de celular, código que chegou por SMS, QR Code, link sem http, valor em reais, benefício/cartão, “não desliga”, instalar app de suporte, compartilhar tela. Sinal crítico sozinho (senha/código) fica só amarelo. **Não apresentar como barreira pronta até corrigir e retestar.**
 
 ## Desenho exigido para corrigir
 

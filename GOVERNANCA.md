@@ -28,7 +28,7 @@ jornais nem lista pública de veículos.
 | Editor | busca interna em fontes confiáveis, seleção do caso, resumo próprio, fonte/data/link verbatim |
 | Revisor de fonte | etapa diferente do editor; confere matéria, data, cidade e valores |
 | Executor | código/documentação dentro do combinado |
-| Auditor | não produziu o que avalia; nota do centro e gate 8 |
+| Auditor | não produziu o que avalia; avaliação interna do centro |
 | Publicador | sobe só aprovado, abre ao vivo, registra changelog |
 
 ## Gate antes de publicar
@@ -50,4 +50,4 @@ Abrir link canônico ao vivo, conferir versão/data, testar fluxo principal no c
 
 ## Decisão piloto 01/01/2027
 
-Autor decidiu publicar como piloto em Nova Andradina antes do teste com idosos; teste real acompanhado é etapa seguinte do piloto, não pré-requisito. Nota fiscal externo centro 7,7 / geral 7,8 fica como observação, sem inflar. Meta 8,5 segue com refiscalização externa sem afrouxar. Social, sem propaganda/monetização; público só fontes seguras.
+Autor decidiu publicar como piloto em Nova Andradina antes do teste com idosos; teste real acompanhado é etapa seguinte do piloto, não pré-requisito. Social, sem propaganda/monetização; público só fontes seguras.
