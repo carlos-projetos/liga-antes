@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Liga Antes — Antes do Pix, liga pra família</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="description" content="Liga Antes: grátis, sem cadastro. Análise local da mensagem no próprio aparelho, golpes da semana com fonte local primeiro e texto para a família."><link rel="icon" href="data:,"><title>Liga Antes — Antes do Pix, liga pra família</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff;color:#111;font-size:20px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
@@ -22,29 +22,39 @@ textarea{width:100%;min-height:130px;font:inherit;padding:14px;border:3px solid 
 .sem{border-radius:20px;padding:24px;color:#fff;font-size:26px;font-weight:800}.sem.r{background:#b00020}.sem.y{background:#8a5a00}.sem.g{background:#0b6e2f}
 li{margin:10px 0}footer{margin-top:36px;border-top:2px solid #ccc;padding-top:16px;text-align:center;font-size:17px;color:#444}
 .voice{background:#e8f3ff;border:2px solid #0645ad;color:#062a5e}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 18px;font-weight:800;z-index:99}
+.skip:focus{left:0}
+h2:focus{outline:3px solid #0645ad;outline-offset:3px}
+#analise{margin:14px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:480px){h1{font-size:44px}.big{font-size:25px}.q{font-size:28px}}
-</style></head><body><div class="wrap">
+</style></head><body><a class="skip" href="#home">Pular para o conteúdo</a><div class="wrap">
 <header><h1>Liga <span>Antes</span></h1><p class="slogan">Antes do Pix, liga pra família.</p>
-<button class="voice" id="voiceBtn" onclick="toggleVoice()">🔊 Ouvir esta página</button></header>
+<button class="voice" id="voiceBtn" aria-pressed="false" onclick="toggleVoice()">🔊 Ouvir esta página</button></header>
 <div class="rule">Grátis. Sem cadastro. Nunca pedimos senha, CPF ou código.</div>
 
 <section id="home" class="screen on">
 <p class="hint">Toque em um botão abaixo:</p>
-<button class="big red" onclick="go('check')">🛑 Recebi isso. É golpe?&nbsp;→<small>Responda 7 perguntas simples</small></button>
-<button class="big yellow" onclick="go('week')">⚠️ Golpes da semana&nbsp;→<small>Notícias reais, com fonte e link</small></button>
-<button class="big green" onclick="go('family')">💚 Avisar minha família&nbsp;→<small>Texto pronto pra mandar no WhatsApp</small></button>
+<button class="big red" aria-label="Recebi isso. É golpe? Responda 7 perguntas simples" onclick="go('check')">🛑 Recebi isso. É golpe?&nbsp;→<small>Responda 7 perguntas simples</small></button>
+<button class="big yellow" aria-label="Golpes da semana, notícias reais com fonte e link" onclick="go('week')">⚠️ Golpes da semana&nbsp;→<small>Notícias reais, com fonte e link</small></button>
+<button class="big green" aria-label="Avisar minha família, texto pronto para o WhatsApp" onclick="go('family')">💚 Avisar minha família&nbsp;→<small>Texto pronto pra mandar no WhatsApp</small></button>
 <div class="row"><button class="dark" onclick="go('fell')">Caí no golpe&nbsp;→</button><button class="light" onclick="go('library')">Biblioteca de golpes&nbsp;→</button></div>
 </section>
 
 <section id="check" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Recebi isso. É golpe?</h2><p>Se quiser, cole a mensagem aqui. <b>Não guardamos nada.</b> Não cole senha nem código.</p>
-<textarea id="msg" placeholder="Cole a mensagem aqui (opcional)"></textarea>
-<div class="row" style="margin:12px 0"><button class="light" onclick="document.getElementById('msg').value=''">Apagar mensagem</button><button class="dark" onclick="startQ()">Começar perguntas&nbsp;→</button></div>
+<h2 tabindex="-1">Recebi isso. É golpe?</h2><p>Cole a mensagem aqui e toque em <b>Analisar aqui no aparelho</b>. A análise roda <b>só neste celular/computador</b>: o texto não é enviado para nenhum servidor, não fica guardado e some ao apagar ou fechar a página. Não cole senha nem código.</p>
+<label for="msg"><b>Mensagem recebida (opcional)</b></label>
+<textarea id="msg" placeholder="Cole a mensagem aqui"></textarea>
+<div class="row" style="margin:12px 0"><button class="light" onclick="document.getElementById('msg').value='';document.getElementById('analise').innerHTML=''">Apagar mensagem</button><button class="dark" onclick="analisarMsg()">Analisar aqui no aparelho&nbsp;→</button></div>
+<div id="analise" role="status" aria-live="polite"></div>
+<p class="hint">Depois da análise, responda também as 7 perguntas — elas pegam o que o texto sozinho não mostra:</p>
+<button class="big dark" onclick="startQ()">Começar as 7 perguntas&nbsp;→</button>
 <div id="qbox"></div></section>
 
 <section id="week" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Golpes da semana</h2><p class="meta">Atualizado em 26 de dezembro de 2026. Resumo próprio, fonte nomeada e link para a matéria. Para atualizar, basta trocar a lista no código e republicar.</p>
-<h3>📍 Local e regional — Nova Andradina e MS</h3><div id="weekLocal"></div>
+<h2>Golpes da semana</h2><p class="meta">Atualizado em 1º de janeiro de 2027. <b>Fonte local primeiro:</b> Jornal da Nova (Nova Andradina) abre a lista; depois regional/MS e Brasil. Resumo próprio, fonte nomeada, data e link para a matéria em cada item. Sem notícia local nova confirmada, a data do item antigo fica visível — nada é reembalado como novo.</p>
+<h3>📍 Local primeiro — Nova Andradina, depois MS</h3><div id="weekLocal"></div>
 <h3>🇧🇷 Brasil</h3><div id="weekBr"></div></section>
 
 <section id="family" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
@@ -74,29 +84,39 @@ li{margin:10px 0}footer{margin-top:36px;border-top:2px solid #ccc;padding-top:16
 <p><b>Por que criar algo que já existe?</b> Já existe aplicativo comercial de segurança — mas ele protege quem pode pagar, quem tem celular novo e quem sabe usar. O Liga Antes é a parte social: grátis, sem cadastro, letra gigante, voz, feito para a avó, para o pai, para quem recebe a mensagem e precisa decidir em 1 minuto. Comercial protege quem paga. Social protege quem precisa.</p>
 <p><b>Diferencial:</b> não é curso, não é antivírus, não pede dados. É uma ligação antes do Pix: conferir com a família, com palavra combinada, e ver os golpes reais da semana na sua região. O nome não leva cidade de propósito: serve para Nova Andradina e pode replicar para Batayporã, Taquarussu, Ivinhema, Anaurilândia e qualquer cidade — troca só o golpe da semana.</p>
 <p>Este site é educativo. Ele não garante que uma mensagem é segura. Na dúvida, não pague e ligue para a pessoa ou empresa pelo número que você já conhece.</p>
+<h3>Como saber se está funcionando (métrica de efeito)</h3>
+<p><b>Hoje, honestamente: ainda não há medição de efeito publicada.</b> Nenhum número de “golpes evitados” é inventado aqui. A linha de base é zero medição em 01/01/2027 e o plano, sem coletar dado de ninguém, é:</p>
+<ul>
+<li><b>Neste aparelho:</b> contador local de verificações concluídas (fica só no seu celular, ninguém recebe). <span id="contadorLocal"></span></li>
+<li><b>Na família:</b> quantas famílias combinam a palavra secreta depois de receber o texto — contagem manual, por relato, em teste com idosos da cidade.</li>
+<li><b>Na cidade:</b> acompanhar os casos locais noticiados (Jornal da Nova primeiro) mês a mês, sem atribuir queda ou alta ao Liga Antes sem prova.</li>
+<li><b>Meta de processo:</b> atualizar os golpes da semana com fonte local primeiro e republicar; item sem fonte nova não entra.</li>
+</ul>
+<h3>Documento do projeto</h3>
+<p>Objetivo, público, funcionamento, análise local, acessibilidade, fontes, métricas e limites estão escritos no documento do projeto: <a target="_blank" rel="noopener" href="https://github.com/carlos-projetos/liga-antes/blob/main/PROJETO.md">ler o documento do projeto</a>.</p>
+<h3>Acessibilidade</h3>
+<p>Letra grande, botões grandes, voz que lê a página, navegação por teclado com foco visível, resultado anunciado para leitor de tela e respeito a “reduzir movimento” do aparelho. Não há janela de Libras com intérprete humano nesta página — isso não é prometido aqui.</p>
 </section>
 
 <footer><button class="light" onclick="go('about')">Sobre / Quem fez</button>
-<p>Liga Antes • Antes do Pix, liga pra família • Atualizado em 26/12/2026</p></footer>
+<p>Liga Antes • Antes do Pix, liga pra família • Atualizado em 01/01/2027 • Grátis, sem cadastro, sem coleta de dados</p></footer>
 </div>
 <script>
 /* ===== ATUALIZAR AQUI: troque os itens e republique (igual Círculo Azul) ===== */
 var WEEK_LOCAL=[
-{t:"Jornal da Nova: casal perde R$ 3,1 mil em golpe do falso influenciador em Nova Andradina",d:"Nova Andradina – MS • Jornal da Nova, 26/12/2026",s:"Notícia fresca de hoje: casal da cidade perdeu R$ 3,1 mil para falso influenciador. Golpista usa foto, voz e vídeo de IA imitando influenciador conhecido, fala em prêmio e pede Pix/taxa para liberar. Prêmio de verdade não cobra Pix. Desligue, confira só no perfil oficial verificado e ligue para a família antes de pagar.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/Dha7-nfEX0_"},
-{t:"Jornal da Nova: mulher perde mais de R$ 2,5 mil em fraude bancária em Nova Andradina",d:"Nova Andradina – MS • Jornal da Nova, 23/12/2026",s:"Caso fresco na cidade: aplicativo do banco travou/bloqueou e saíram 3 Pix sem autorização somando R$ 2.554,67 em 14 minutos para o mesmo recebedor. Travou sem motivo? Ligue na hora para o banco pelo número oficial, peça bloqueio e MED, guarde prints e registre boletim. Banco de verdade não pede Pix, senha ou código por mensagem.",f:"Jornal da Nova (via Threads) / É Golpe Brasil",u:"https://www.threads.com/@jornaldanova/post/DhSdjj3kUyu"},
+{t:"Homem denuncia golpe de empréstimo de R$ 11 mil em Nova Andradina",d:"Nova Andradina – MS • 29/12/2026",s:"Caso local registrado nesta semana, noticiado pelo jornal da cidade. Regra prática: empréstimo de verdade não pede Pix, taxa ou depósito antes de liberar o dinheiro. Pediu pagamento para liberar? Pare, não pague e confirme a empresa pelo telefone e endereço que você já conhece.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhjIYTfpLKF"},
+{t:"Golpe do falso frete atraiu caminhoneiros em MS; cinco casos em 2026",d:"Mato Grosso do Sul • 30/12/2026",s:"Levantamento com a Polícia Civil reúne cinco casos em 2026 (Sidrolândia, Terenos, Ribas do Rio Pardo, Anastácio em 03/12 e Ponta Porã em 17/12): proposta de frete bem paga e urgente pelo WhatsApp atrai o motorista, que é rendido e mantido em cárcere enquanto o caminhão segue para a fronteira. Desconfie de pagamento acima do mercado e urgência, não aceite encontro em local isolado e confirme a empresa pelo telefone fixo e CNPJ antes de sair.",f:"Mídia MS (Midiamax)",u:"https://midiams.com.br/policial/golpe-do-falso-frete-atraiu-caminhoneiros-em-2026-cinco-casos-expoem-roubos-de-caminhoes-em-ms-com-destino-a-bolivia/"},
 {t:"Defensoria de MS alerta: golpistas usam nome da instituição contra vítimas das chuvas",d:"Nova Andradina e MS • 24/12/2026",s:"A Defensoria atende de plantão a região de Nova Andradina, Batayporã, Ivinhema, Anaurilândia e Angélica e alerta que golpistas usam seu nome para pedir dinheiro ou dados. O serviço é gratuito: nunca pede Pix, depósito ou boleto.",f:"Giro67",u:"https://giro67.com.br/defensoria-mantem-plantao-em-12-regioes-de-ms-para-atender-vitimas-das-chuvas/"},
-
+{t:"Mulher perde mais de R$ 2,5 mil em fraude bancária em Nova Andradina",d:"Nova Andradina – MS • 23/12/2026",s:"Fraude bancária registrada na cidade nesta semana. Banco de verdade não pede Pix, senha ou código por mensagem.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhSdjj3kUyu"},
 {t:"Idosa cai no golpe do falso sorteio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",s:"Jornal local noticiou idosa enganada por falso sorteio. Prêmio que pede Pix, link ou dado pessoal para liberar é golpe.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFLDGEcgy"},
 {t:"Motorista perde R$ 4 mil em golpe do falso prêmio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",s:"No mesmo dia, outro caso de falso prêmio na cidade. Ninguém ganha prêmio sem participar — e prêmio de verdade não cobra taxa.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFF1hEb43"},
-{t:"Da voz clonada aos falsos advogados, golpes deixaram milhões em prejuízo em MS",d:"Mato Grosso do Sul • dezembro/2026",s:"Balanço do ano: mais de 10 mil ocorrências de estelionato em MS em 2026 (Sejusp), voz clonada por inteligência artificial, falso prêmio e falso advogado — incluindo idosa de Nova Andradina que perdeu R$ 68,5 mil em março.",f:"Giro67",u:"https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"},
-{t:"Hospital Regional de Nova Andradina alerta: não cobra por nenhum serviço",d:"Nova Andradina – MS • alerta oficial",s:"O hospital é 100% SUS. Ligação ou mensagem pedindo pagamento em nome do hospital é golpe. Dúvida: ligue você para (67) 3441-5050.",f:"FUNSAU / Hospital Regional de Nova Andradina",u:"https://funsau-na.ms.gov.br/noticia/alerta-de-golpe"}];
+{t:"Da voz clonada aos falsos advogados, golpes deixaram milhões em prejuízo em MS",d:"Mato Grosso do Sul • dezembro/2026",s:"Balanço do ano: mais de 10 mil ocorrências de estelionato em MS em 2026 (Sejusp), voz clonada por inteligência artificial, falso prêmio e falso advogado — incluindo idosa de Nova Andradina que perdeu R$ 68,5 mil em março.",f:"Giro67",u:"https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"}];
 var WEEK_BR=[
-{t:"Mega da Virada atrai sites e bolões falsos para roubar Pix",d:"Brasil • 26/12/2026",s:"Páginas imitam as Loterias Caixa, vendem cotas de bolões que não existem e avisam de prêmio falso pedindo taxa. Aposte só em lotérica, aplicativo oficial ou loteriasonline.caixa.gov.br. Prêmio de verdade não cobra taxa para liberar.",f:"TechTudo / CAIXA Notícias",u:"https://caixanoticias.caixa.gov.br/Paginas/Notícias/2026/11-NOVEMBRO/Mega-da-Virada-2026-saiba-identificar-sites-falsos-boloes-suspeitos-e-outros-golpes-digitais-.aspx"},
-{t:"Falso advogado usa IA para simular audiência e cobrar taxa",d:"Brasil • 24/12/2026",s:"Polícia Civil de Arapiraca (AL) alerta: golpistas usam dados reais do processo, imagem e voz manipuladas numa audiência falsa por vídeo e depois cobram impostos e custos para liberar dinheiro. Ver a pessoa na tela não prova nada: desligue e ligue para seu advogado no número de sempre.",f:"Gazetaweb / Polícia Civil de Arapiraca",u:"https://vitoriofm.com.br/criminosos-usam-inteligencia-artificial-para-simular-audiencias-e-aplicar-golpes-em-alagoas/"},
-{t:"STJ alerta para o golpe do falso atendimento judicial",d:"Brasil • 23/12/2026",s:"O STJ não atende pelo WhatsApp, não procura partes de processo e não pede pagamento, senha ou dado pessoal. Pedido de dinheiro para liberar valor de processo é golpe.",f:"STJ (Superior Tribunal de Justiça)",u:"https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/23122026-STJ-alerta-para-o-golpe-do-falso-atendimento-judicial.aspx"},
-{t:"Falsa taxa de embarque no WhatsApp cobra Pix de cerca de R$ 50",d:"Brasil • 18/12/2026",s:"Golpistas citam dados reais da reserva e dão prazo de 2 horas. Companhia aérea não cobra taxa pelo WhatsApp; confira só no site ou aplicativo oficial.",f:"Viva",u:"https://viva.com.br/tecnologia/novo-golpe-cobra-falsa-taxa-de-embarque-pela-gol-via-pix-no-whatsapp.html"},
-{t:"Golpe da taxa de liberação: sites falsos dos Correios cobram Pix por encomenda",d:"Brasil • dezembro/2026",s:"Mensagem diz que a encomenda foi retida e cobra taxa por link. Correios não mandam link de pagamento. Confira só no site ou aplicativo oficial.",f:"ESET / WeLiveSecurity",u:"https://www.eset.com/blog/pt/casa/seguranca-digital/golpe-taxa-liberacao-sites-falsos-cobram-pix-encomenda/"},
-{t:"Golpes de fim de ano: Pix, boletos falsos e sites fraudulentos",d:"Brasil • 30/11/2026",s:"Fim de ano concentra compras, 13º e pressa — o cenário preferido do golpista. Falso parente, falsa central e loja falsa são os mais comuns.",f:"Tá Na Mira",u:"https://tanamira.com/golpes-de-fim-de-ano/"}];
+{t:"Mulher perde R$ 7.391 no golpe da falsa advogada em Grandes Rios",d:"Grandes Rios – PR • 29/12/2026",s:"Golpistas se passaram pela advogada da vítima e pela sócia dela, pediram transferência entre contas da própria vítima e depois fizeram dois Pix, de R$ 500 e R$ 6.891. Advogado de verdade não pede para mexer em conta por telefone: desligue e ligue no número que você já conhece.",f:"Blog do Berimbau",u:"https://blogdoberimbau.com/grandes-rios-mulher-perde-mais-de-r-7-mil-no-golpe-do-falso-advogado/"},
+{t:"Falso 'Pix MEI' promete até R$ 5 mil e cobra taxa para liberar",d:"Brasil • 28/12/2026",s:"Criminosos mandam mensagem por WhatsApp, SMS ou rede social dizendo que o CNPJ tem resgate ou crédito de até R$ 5 mil a receber. Quem clica é levado a entregar dados bancários ou pagar 'taxa de intermediação'. O Sebrae avisa: não há cadastro aberto para Pix MEI, o programa só começa em 2027, e crédito oficial nunca cobra taxa antecipada por Pix. Desconfie de link com pendência urgente no CNPJ e emita o DAS só no Portal do Empreendedor ou no App MEI.",f:"Agência Sebrae de Notícias (ASN Nacional), via Marca Legal",u:"https://marcalegal.com.br/ultimas-noticias/saiba-como-se-proteger-de-golpes-com-falso-pix-mei-e-cobrancas-indevidas/"},
+{t:"Mega da Virada: sites e bolões falsos roubam Pix e dados",d:"Brasil • alerta da Caixa de novembro/2026, apostas até 31/12/2026",s:"Site clonado, bolão vendido por mensagem, falso prêmio e falso atendente usam a Mega da Virada para pedir Pix, senha e código. Aposta só em lotérica, app Loterias CAIXA, Internet Banking ou portal oficial da Caixa; ninguém cobra taxa para liberar prêmio. Apostas encerram às 22h de 31/12/2026.",f:"CAIXA Notícias",u:"https://caixanoticias.caixa.gov.br/Paginas/Not%C3%ADcias/2026/11-NOVEMBRO/Mega-da-Virada-2026-saiba-identificar-sites-falsos-boloes-suspeitos-e-outros-golpes-digitais-.aspx"},
+{t:"Falso advogado usa IA para simular audiência por vídeo",d:"Arapiraca – AL, Brasil • 24/12/2026",s:"Criminosos usam dados reais do processo e inteligência artificial para imitar imagem e voz numa audiência falsa, dizem que a decisão foi favorável e cobram taxas para liberar o dinheiro. Ver rosto e ouvir voz na chamada não prova nada: desligue e confirme com seu advogado pelo número que você já tinha.",f:"Gazetaweb, reproduzido pela Rádio Vitório FM",u:"https://vitoriofm.com.br/criminosos-usam-inteligencia-artificial-para-simular-audiencias-e-aplicar-golpes-em-alagoas/"},
+{t:"STJ alerta para o golpe do falso atendimento judicial",d:"Brasil • 23/12/2026",s:"O STJ não atende pelo WhatsApp, não procura partes de processo e não pede pagamento, senha ou dado pessoal. Pedido de dinheiro para liberar valor de processo é golpe.",f:"STJ (Superior Tribunal de Justiça)",u:"https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/23122026-STJ-alerta-para-o-golpe-do-falso-atendimento-judicial.aspx"}];
 var GOV="https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf";
 var LIB=[
 ["Bilhete premiado","“Achei um bilhete premiado, mas não posso sacar. Me ajuda e a gente divide?”","Desconhecido com prêmio e pressa, pedindo saque ou Pix como garantia.","Não saque nada. Afaste-se e ligue 190 se insistirem.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
@@ -118,11 +138,32 @@ document.getElementById('lib').innerHTML=LIB.map(function(x){return '<div class=
 document.getElementById('famText').textContent=FAM;
 document.getElementById('wa').href="https://wa.me/?text="+encodeURIComponent(FAM);
 var cur='home',qi=0,ans=[];
-function go(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});document.getElementById(id).classList.add('on');cur=id;window.scrollTo(0,0);stopVoice()}
+function go(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});var s=document.getElementById(id);s.classList.add('on');cur=id;window.scrollTo(0,0);stopVoice();var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}if(id==='about')mostrarContador()}
+function mostrarContador(){var el=document.getElementById('contadorLocal');if(!el)return;var n=0;try{n=+localStorage.getItem('ligaAntesVerificacoes')||0}catch(e){}el.textContent='Verificações concluídas neste aparelho até agora: '+n+'.'}
+function contarVerificacao(){try{var n=(+localStorage.getItem('ligaAntesVerificacoes')||0)+1;localStorage.setItem('ligaAntesVerificacoes',String(n))}catch(e){}}
+var SINAIS=[
+[/\b(pix|transfer[êe]ncia|transfira|dep[óo]sito|deposite|boleto|pagamento|pague|pagar|taxa)\b/i,'Pede dinheiro ou pagamento'],
+[/\b(urgente|agora|hoje|imediatamente|antes que|prazo|vence|expira|[úu]ltima chance)\b/i,'Pressa para decidir sem pensar'],
+[/\b(senha|c[óo]digo (de )?(verifica|confirma)|token|n[úu]mero do cart[ãa]o|cvv)\b/i,'Pede senha, código ou dado do cartão — banco e empresa séria não pedem isso por mensagem'],
+[/https?:\/\/|www\.|bit\.ly|tinyurl|\.xyz\b|\.top\b|\.click\b/i,'Tem link para clicar — não clique; abra você o aplicativo ou site oficial'],
+[/\b(pr[êe]mio|sorteio|ganhou|contemplad|bilhete premiado|resgate|liberar o dinheiro|taxa para liberar)\b/i,'Promete prêmio ou dinheiro liberado, geralmente cobrando taxa antes'],
+[/\b(troquei de n[úu]mero|novo n[úu]mero|salva esse n[úu]mero|sou eu,? (m[ãa]e|pai))\b/i,'Diz que trocou de número — clássico do falso parente'],
+[/\b(n[ãa]o liga|n[ãa]o conta|n[ãa]o fala (pra|para)|segredo|s[óo] entre n[óo]s)\b/i,'Pede segredo ou para não ligar — sinal forte de golpe'],
+[/\b(conta (bloqueada|invadida|suspensa)|nome sujo|pris[ãa]o|processo|advogado|aud[ií]ncia|decis[ãa]o favor[áa]vel)\b/i,'Usa medo: conta bloqueada, processo ou advogado'],
+[/\b(compartilhar a tela|instalar|baixar o aplicativo|acesso remoto|anydesk|teamviewer)\b/i,'Pede instalar aplicativo ou compartilhar a tela'],
+[/\b(cpf|dados banc[áa]rios|chave pix de|empr[ée]stimo (aprovado|liberado)|cr[ée]dito aprovado)\b/i,'Pede dado pessoal/bancário ou promete crédito fácil']];
+function analisarTexto(txt){var achados=[];SINAIS.forEach(function(s){if(s[0].test(txt))achados.push(s[1])});return achados}
+function analisarMsg(){var txt=document.getElementById('msg').value.trim();var box=document.getElementById('analise');
+ if(!txt){box.innerHTML='<div class="card"><b>Cole a mensagem primeiro</b> — ou responda direto as 7 perguntas abaixo.</div>';return}
+ var achados=analisarTexto(txt);contarVerificacao();
+ var cls=achados.length>=3?'r':(achados.length>=1?'y':'g');
+ var titulo=achados.length>=3?'🔴 PARE. Vários sinais de golpe nesta mensagem.':(achados.length>=1?'🟡 CUIDADO. Tem sinal de golpe nesta mensagem.':'🟢 Nenhum sinal conhecido encontrado — mas isso NÃO garante que é seguro.');
+ box.innerHTML='<div class="sem '+cls+'">'+titulo+'</div>'+(achados.length?'<div class="card"><b>Sinais encontrados no texto:</b><ul>'+achados.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></div>':'')
+ +'<p><b>Antes de pagar ou clicar:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número nem o link da mensagem. Análise feita só neste aparelho, por regras de palavras — ela ajuda, não decide por você.</p>';}
 function startQ(){qi=0;ans=[];showQ()}
 function showQ(){var b=document.getElementById('qbox');b.scrollIntoView({behavior:'smooth',block:'start'});
  if(qi>=QUESTIONS.length){var y=ans.filter(Boolean).length,cls=y>=3?'r':(y>=1?'y':'g'),t=y>=3?'🔴 PARE. Isso tem cara de golpe.':(y>=1?'🟡 CUIDADO. Tem sinal de golpe.':'🟢 Nenhum sinal nas respostas — mas isso não garante que é seguro.');
-  b.innerHTML='<div class="sem '+cls+'">'+t+'</div><p><b>Antes de pagar:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número da mensagem.</p><div class="row"><button class="dark" onclick="startQ()">Refazer</button><button class="light" onclick="go(\'family\')">Avisar família</button></div>';return}
+  contarVerificacao();b.innerHTML='<div class="sem '+cls+'" role="status">'+t+'</div><p><b>Antes de pagar:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número da mensagem.</p><div class="row"><button class="dark" onclick="startQ()">Refazer</button><button class="light" onclick="go(\'family\')">Avisar família</button></div>';return}
  b.innerHTML='<p class="meta">Pergunta '+(qi+1)+' de 7</p><p class="q">'+QUESTIONS[qi]+'</p><div class="yn"><button class="red" onclick="answer(true)">SIM</button><button class="green" onclick="answer(false)">NÃO</button></div>'+(qi>0?'<button class="light" style="margin-top:14px" onclick="qi--;ans.pop();showQ()">← Voltar pergunta</button>':'')}
 function answer(v){ans.push(v);qi++;showQ()}
 function famMsg(t){var m=document.getElementById('famMsg');m.textContent=t;m.style.display='block';m.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -131,8 +172,8 @@ function copyFam(btn){copyText(FAM,function(){famMsg('✓ Texto copiado. Cole no
 function fallbackCopy(text,done,fail){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(ok){done()}else if(fail){fail()}}
 function shareFam(btn){if(navigator.share){navigator.share({title:'Liga Antes',text:FAM}).then(function(){famMsg('✓ Pronto!')}).catch(function(e){if(e&&e.name==='AbortError'){famMsg('Compartilhar cancelado. Use o botão verde do WhatsApp ou Copiar texto.')}else{copyFam(null)}})}else{copyFam(null)}}
 var speaking=false;
-function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;document.getElementById('voiceBtn').textContent='🔊 Ouvir esta página'}
+function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;var b=document.getElementById('voiceBtn');b.textContent='🔊 Ouvir esta página';b.setAttribute('aria-pressed','false')}
 function toggleVoice(){if(speaking){stopVoice();return}if(!window.speechSynthesis)return;
- var txt=document.getElementById(cur).innerText;var u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.rate=.92;
+ document.getElementById('voiceBtn').setAttribute('aria-pressed','true');var txt=document.getElementById(cur).innerText;var u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.rate=.92;
  u.onend=stopVoice;speaking=true;document.getElementById('voiceBtn').textContent='⏹ Parar de ouvir';speechSynthesis.speak(u)}
 </script></body></html>

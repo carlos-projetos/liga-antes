@@ -1,31 +1,12 @@
 # Liga Antes
 
-Projeto web público **Liga Antes**, mantido por Carlos Projetos (`carlos-projetos`).
+**Antes do Pix, liga pra família.** Aplicativo social gratuito anti-golpe, sem cadastro e sem coleta de dados.
 
-## Código
+- Documento do projeto (objetivo, funcionamento, análise local, acessibilidade, fontes, métrica de efeito e limites): [`PROJETO.md`](PROJETO.md)
+- Aplicação em arquivo HTML único: [`liga-antes-publico.html`](liga-antes-publico.html) (mesmo conteúdo de `index.html`)
+- Links oficiais: https://liga-antes-app.netlify.app · https://carlos-projetos.github.io/liga-antes/liga-antes-publico.html
 
-- [`liga-antes-publico.html`](liga-antes-publico.html) — aplicação/página em arquivo HTML único publicado neste repositório.
+A análise da mensagem colada roda só no aparelho da pessoa: nenhum texto é enviado a servidor. Golpes da semana trazem fonte nomeada, data e link, com fonte local primeiro (Jornal da Nova, Nova Andradina).
 
-## Demonstração
-
-GitHub Pages (branch `main`, raiz do repositório):
-
-https://carlos-projetos.github.io/liga-antes/liga-antes-publico.html
-
-## Como testar
-
-1. Abra o endereço do GitHub Pages acima em um navegador atualizado; ou
-2. baixe o repositório e abra `liga-antes-publico.html` localmente.
-3. Teste com dados fictícios e confira o comportamento em tela pequena e grande.
-
-## Documentação
-
-Este `README.md` é o ponto de entrada. Mudanças relevantes, instruções e limitações conhecidas devem ser registradas aqui e nos commits.
-
-## Autoria
-
-Autoria e manutenção: Carlos Projetos (`carlos-projetos`).
-
-## Limites e licença
-
-Repositório público para consulta, sem licença de código aberto definida até o momento; todos os direitos reservados, salvo indicação expressa em contrário. Projeto em evolução, sem garantia de funcionamento, disponibilidade ou adequação a um fim específico. Revise e teste antes de usar em produção. Não inclua senhas, chaves, dados pessoais ou informações sensíveis em arquivos, issues ou commits.
+Autoria: Carlos Eduardo Azevedo Rodrigues, Nova Andradina – MS.
+Repositório público para consulta, sem licença de código aberto definida; todos os direitos reservados, salvo indicação expressa em contrário. Página educativa, sem garantia de que uma mensagem seja segura.
