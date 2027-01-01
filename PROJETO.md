@@ -3,7 +3,7 @@
 **Antes do Pix, liga pra família.**
 Aplicativo social gratuito anti-golpe. Sem cadastro, sem envio da mensagem colada a servidor, sem cobrança.
 Autor: Carlos Eduardo Azevedo Rodrigues, Nova Andradina – MS. Nome discreto na página (Sobre / Quem fez).
-Link canônico recomendado: https://carlos-projetos.github.io/liga-antes/ . Netlify segue divergente (26/12/2026) até redirecionar/sincronizar.
+Link oficial único (decisão do autor, 01/01/2027): https://carlos-projetos.github.io/liga-antes/ — só no GitHub. Netlify divergente não é link oficial, não divulgar.
 Atualizado em 01/01/2027.
 
 ## Problema

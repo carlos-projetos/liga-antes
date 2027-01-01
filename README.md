@@ -5,7 +5,7 @@
 **Estado em 01/01/2027: piloto acompanhado.** Avaliações independentes deram 7,5 e 6,4; centro abaixo de 8 reprova para apresentação pública ampla como produto pronto. Correções obrigatórias estão em [`GOVERNANCA.md`](GOVERNANCA.md), [`DETECTOR.md`](DETECTOR.md) e [`TESTES.md`](TESTES.md).
 
 - Link canônico recomendado: https://carlos-projetos.github.io/liga-antes/
-- Endereço antigo Netlify segue versão divergente de 26/12/2026 até redirecionar/sincronizar; não divulgar como equivalente.
+- Só no GitHub (decisão do autor): Netlify divergente não é link oficial, não divulgar.
 - Projeto: [`PROJETO.md`](PROJETO.md) · Governança/gate: [`GOVERNANCA.md`](GOVERNANCA.md) · Detector: [`DETECTOR.md`](DETECTOR.md) · Testes: [`TESTES.md`](TESTES.md) · Linguagem: [`LINGUAGEM.md`](LINGUAGEM.md) · Replicação: [`REPLICAR.md`](REPLICAR.md) · Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 A ideia central é o pacto familiar: pedido de Pix por mensagem, ninguém paga sem ligar para o número antigo e confirmar com palavra combinada pessoalmente ou por ligação conhecida — nunca escrita no grupo. O detector de mensagem é apoio e nunca garante que uma mensagem é segura.

@@ -9,7 +9,7 @@
 ### Corrigido na documentação
 - Promessa de privacidade ajustada: sem cadastro e sem envio da mensagem colada; hospedagem registra visitas.
 - Palavra secreta nunca escrita no grupo; texto da família deve levar link canônico.
-- Link canônico recomendado e divergência Netlify/GitHub declarada.
+- Link oficial único no GitHub; Netlify divergente não é oficial (decisão do autor).
 - Correção do autor em 01/01/2027: retirada do texto público a instrução/promessa de olhar primeiro os jornais da região. A busca de casos passou a ser registrada só como processo editorial interno em fontes seguras e checadas, sem lista pública de jornais e sem expor Carlos aos vários jornais; no público, cada notícia mostra a fonte e o link da matéria usada. Correção apenas local nesta etapa; nada publicado abaixo do gate 8.
 
 ### Pendente antes de declarar pronto
