@@ -198,7 +198,11 @@ var CRIT=[
 [/(deixa eu ver|espelhamento|projeta|mostra|compartilha|divide|espelha)[^.]{0,20}tela/,'Pede ver ou compartilhar a tela'],
 [/instal\w+ (o |esse |este )?(aplicativo|app|programa)|baix\w+ (o )?(suporte|aplicativo|app)|programa de ajuda remota|suporte remoto/,'Pede instalar aplicativo ou suporte remoto'],
 [/quatro numeros que voce usa|frase secreta|numeros da mensagem|o que veio no torpedo|torpedo que chegou/,'Pede segredo ou código disfarçado'],
-[/nao encerra a ligacao|mantem a chamada aberta|nao corta a ligacao/,'Manda não encerrar a ligação']];
+[/nao encerra a ligacao|mantem a chamada aberta|nao corta a ligacao/,'Manda não encerrar a ligação'],
+[/ta comigo|esta comigo|sem envolver a policia|arruma \d+ mil/,'Sequestro de familiar — ligue 190'],
+[/foto da frente e do verso|frente e verso/,'Pede foto do cartão'],
+[/numero que acabou de chegar|torpedo que|palavra que voce usa pra entrar|quatro numeros do cartao/,'Pede código ou segredo disfarçado'],
+[/enxergar sua tela|aponta pro quadradinho/,'Pede ver a tela ou aprovar QR']];
 var SINAIS=[
 [/\b(pix|transfer\w*|deposit\w*|boleto|pag\w*|adianta\w*|emprest\w*|chave)\b/,'Pede dinheiro ou pagamento',2],
 [/r\$\s*\d|\b\d{3,}\s*(reais|mil)\b/,'Fala em valor em dinheiro',1],
@@ -227,20 +231,62 @@ var SINAIS=[
 [/(quinhentos|mil|duzentos|trezentos|quatrocentos|seiscentos|setecentos|oitocentos|novecentos) (reais)?/,'Fala em valor por extenso',1],
 [/guia[^.]{0,30}liberar|falta so a guia/,'Pede guia ou taxa para liberar valor',2],
 [/prova de vida[^.]{0,40}(link|vencida|regularize|atualize)|beneficio vai ser cortado/,'Prova de vida ou benefício com link/atualização',2],
-[/rende todo dia|rendimento garantido|plataforma que rende/,'Promete rendimento garantido',2]];
+[/rende todo dia|rendimento garantido|plataforma que rende/,'Promete rendimento garantido',2],
+[/(adianta|cobre|quebra esse galho|me socorre|acerta|resolve) (esse |o |a )?\d|quebra esse galho/,'Pede dinheiro com urgência',2],
+[/chip parou|fala comigo por aqui|usando o do amigo|contato daqui pra frente/,'Diz que mudou de contato ou chip',2],
+[/nao comenta com ninguem|fica so entre a gente|entre nos dois/,'Pede segredo',2],
+[/indenizacao|reembolso|taxa do cartorio/,'Promete indenização ou reembolso com taxa',2]];
+
+// Camada semântica por intenção (paráfrase): não procura a frase exata, procura
+// QUEM pede + O QUÊ + contexto (pressa, segredo, identidade nova, autoridade).
+// Zero download, roda offline neste aparelho, nenhuma mensagem sai daqui.
+// Embeddings multilingues (ex.: paraphrase-multilingual-MiniLM, Apache-2.0;
+// multilingual-e5-small, MIT) existem, mas pesam ~50-135 MB no 1º download:
+// pesados demais para o piloto com idosos. Ficam como evolução opcional futura.
+function intencaoGolpe(t){
+ var pedir=/(manda|envia|transfir|deposit|pag|passa|adianta|emprest|acerta|resolve|libera|coloca|joga|remete|quero|preciso|arruma|separa)/;
+ var valor=/(pix|chave|conta|dinheiro|valor|reais|r\$|\d{2,}|boleto|guia|taxa|custas|honorarios|garantia)/;
+ var credencial=/(senha|codigo|digitos|token|palavra de acesso|numeros que (chegaram|vieram)|o que chegou (ai|no celular|por sms|no torpedo))/;
+ var pedirCred=/(fala|diz|passa|informa|confirma|revela|dita|repete|manda|envia|qual e|me da)/;
+ var pressa=/(urgente|agora|hoje|imediat|rapido|antes que|ultima chance|expira|vence|nao demora|correndo)/;
+ var segredo=/(segredo|nao conta|nao fala|nao liga|nao comenta|so entre|entre nos|sem avisar|sem envolver|nada de policia|nao chama)/;
+ var identidade=/(troquei|mudei|outro numero|numero novo|novo numero|outro aparelho|outro celular|chip|perdi|quebrei|molhou|caiu na agua|esse contato|fala comigo por aqui)/;
+ var autoridade=/(banco|inss|receita|correios|advogado|caixa|defensoria|cartorio|policia|gov|beneficio|processo|alvara)/;
+ var ameaca=/(bloquead|suspens|cancelad|invadid|negativad|nome sujo|cortad|prisao|sequestr|ta comigo|esta comigo|com a gente)/;
+ var premio=/(premio|ganhou|sorteio|contemplad|indenizacao|reembolso|valores esquecidos|dobro|lucro|rendimento)/;
+ var link=/(https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}(\.[a-z]{2,})?\b|clique|acesse|entre em|entra em|toque no)/;
+ var remoto=/(instala|baixa|compartilha (sua |a )?tela|espelha|enxergar sua tela|ver sua tela|aponta.*(quadrad|desenho|camera)|escaneia|qr)/;
+ var familia=/(mae|pai|filho|filha|neto|neta|vo|vovo)/;
+ var s={valor:pedir.test(t)&&valor.test(t),cred:pedirCred.test(t)&&credencial.test(t),
+  pressa:pressa.test(t),segredo:segredo.test(t),identidade:identidade.test(t),
+  autoridade:autoridade.test(t),ameaca:ameaca.test(t),premio:premio.test(t),
+  link:link.test(t),remoto:remoto.test(t),familia:familia.test(t)};
+ var sinais=[],score=0,combo=false,crit=false;
+ if(s.cred){crit=true;sinais.push('Pede senha ou código, mesmo com outras palavras')}
+ if(s.valor&&(s.pressa||s.segredo||s.identidade||s.autoridade||s.familia)){combo=true;sinais.push('Pedido de dinheiro com pressa, segredo ou identidade nova')}
+ if(s.link&&(s.autoridade||s.ameaca||s.premio||/contesta|regulariz|atualiz|confirm|valid|devolu/.test(t))){combo=true;sinais.push('Link ligado a banco, benefício, prêmio ou contestação')}
+ if(s.remoto&&/(suporte|tela|quadrad|desenho|autoriz|aprova|pagar|pix|banco)/.test(t)){combo=true;sinais.push('Pede instalar, mostrar a tela ou aprovar pelo celular')}
+ if(s.valor)score+=2; if(s.pressa)score+=1; if(s.segredo)score+=2;
+ if(s.identidade)score+=2; if(s.ameaca)score+=2; if(s.premio)score+=2;
+ return {sinais:sinais,score:score,combo:combo,crit:crit};
+}
 function analisarTexto(txt){
  var t=norm(txt),crit=[],sinais=[],score=0;
  var educativo=/nunca (compartilh|passe|informe|pede)|cuidado[:! ]|alerta de golpe|banco (nunca|nao) pede|nao (passe|compartilhe|informe) (a |sua |esse |este )?(senha|codigo)|codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t);
  CRIT.forEach(function(c){if(c[0].test(t))crit.push(c[1])});
  SINAIS.forEach(function(s){if(s[0].test(t)){sinais.push(s[1]);score+=s[2]}});
- if(/codigo postal/.test(t)){crit=crit.filter(function(c){return c.indexOf('código')<0})} if(/aplicativo da (escola|igreja)|app da (escola|igreja)/.test(t)&&!/suporte|remoto|senha|codigo|pix/.test(t)){crit=crit.filter(function(c){return c.indexOf('instalar')<0})} var pedido=/transfir|manda|paga|deposita|chave|pix|valor|r\$|\d{3,}|informe|confirme|revela|dita|le pra|escaneia|autoriza|envia|passa/.test(t.replace(/codigo de (acesso|verificacao) e \d+/g,'').replace(/nao informe a ninguem/g,'').replace(/nunca pague boleto[^.]*/g,'')); if(/nunca pague boleto/.test(t)&&!/chave|pix|link|http/.test(t)){crit=[];sinais=[];score=0} var otp=/codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t)&&/nao informe|nunca/.test(t)&&!pedido; if(otp){crit=[];sinais=[];score=0} else if(educativo&&!/https?:\/\/|www\.|pix|chave|boleto|manda|paga|deposit|transfir|valor|r\$|informe|confirme|me (passa|fala|diz)|digite|envie|revela|dita|le pra|escaneia|autoriza|quero|preciso/.test(t)){crit=[];sinais=[];score=0}
+ if(/senha do wifi|codigo da encomenda|loja oficial|reuniao da escola|^(paguei|depositei|mandei|transferi|recebi|guardei) |posto de saude|hospital escola/.test(t)){crit=[]} if(/codigo postal/.test(t)){crit=crit.filter(function(c){return c.indexOf('código')<0})} if(/aplicativo da (escola|igreja)|app da (escola|igreja)/.test(t)&&!/suporte|remoto|senha|codigo|pix/.test(t)){crit=crit.filter(function(c){return c.indexOf('instalar')<0})} var pedido=/transfir|manda|paga|deposita|chave|pix|valor|r\$|\d{3,}|informe|confirme|revela|dita|le pra|escaneia|autoriza|envia|passa|fala|conta|repete|mostra|qual e|entre em|entra em|acesse|clique|\.info|\.xyz|\.vip|\.store|\.fun|\.cc|\.su|\.app|\.io|\.me|\.link|\.com|\.net|\.org/.test(t.replace(/codigo de (acesso|verificacao) e \d+/g,'').replace(/nao informe a ninguem/g,'').replace(/nunca pague boleto[^.]*/g,'')); if(/nunca pague boleto/.test(t)&&!/chave|pix|link|http/.test(t)){crit=[];sinais=[];score=0} var otp=/codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t)&&/nao informe|nunca/.test(t)&&!pedido; if(otp){crit=[];sinais=[];score=0} else if(educativo&&!/https?:\/\/|www\.|pix|chave|boleto|manda|paga|deposit|transfir|valor|r\$|informe|confirme|me (passa|fala|diz)|digite|envie|revela|dita|le pra|escaneia|autoriza|quero|preciso|fala|qual e|entre|entra|acesse|\.info|\.xyz|\.vip|\.store|\.app|\.com/.test(t)){crit=[];sinais=[];score=0}
  var novoNumero=/troquei (de )?numero|mudei de|outro numero|numero novo|novo numero|perdi (meu|o)|quebrei/.test(t);
  var dinheiro=/pix|manda|deposit|pag|boleto|chave|r\$|dinheiro|emprest|transfer|valor|passa|envia|envie/.test(t);
  var autoridade=/banco|advogado|correios|inss|receita|gov|caixa|defensoria/.test(t);
- var link=/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|xyz|top|click|site|online|bet|gov|br|app|io|me|link)(\.br)?\b/.test(t);
+ var link=/https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}(\.[a-z]{2,})?\b/.test(t);
  if(/manda\w*[^.]{0,30}(pix|chave|dinheiro|valor|\d)/.test(t)&&sinais.indexOf('Pede dinheiro ou pagamento')<0){sinais.push('Pede mandar dinheiro');score+=2}
- var eduPuro=/nunca pague boleto|nunca compartilhe|banco nunca pede/.test(t)&&!/chave|pix|http|link|transfir|deposita/.test(t); var notif=/compra aprovada|compra no cartao|pagamento recebido|pix recebido/.test(t)&&!/link|clique|senha|codigo|confirme|atualize/.test(t); var combo=!notif&&!eduPuro&&((novoNumero&&dinheiro)||(autoridade&&(link||dinheiro))||(/premio|ganhou|credito|emprestimo/.test(t)&&(dinheiro||link))||(/mae|pai|filha|filho|hospital/.test(t)&&/conta do|chave de|amigo|mecanico|vizinha/.test(t)&&dinheiro)||(/alvara|custas|guia de liberacao|recolha/.test(t))||(/honorarios/.test(t)&&dinheiro&&(/urgente|agora|hoje|chave|link|http/.test(t)))||(/frete|emprego|vaga/.test(t)&&/cnh|documento|kit|recarga|sozinho/.test(t))||(/credito|emprestimo/.test(t)&&/garantia|prestamista|caucao|taxa/.test(t))||(/investimento|dobra|lucro garantido|retorno garantido/.test(t)&&dinheiro)||(/(mae|pai|filho|filha)/.test(t)&&/(passa|envia|manda) \d/.test(t))||(/perdi|perdeu|quebrei|hospital|carro/.test(t)&&/conta d|chave d|vizinha|amigo|mecanico/.test(t)&&/manda|deposit|transfir|\d{3,}/.test(t)));
- if((notif||eduPuro)&&!crit.length&&!/transfir|de volta|chave|manda|paga|deposita/.test(t)){sinais=[];score=0} return {crit:crit,sinais:sinais,score:score,combo:combo}}
+ var eduPuro=/nunca pague boleto|nunca compartilhe|banco nunca pede/.test(t)&&!/chave|pix|http|link|transfir|deposita|senha|qual e|fala|conta|mostra|entre|acesse|\.[a-z]{2,}/.test(t.replace(/nunca pague boleto[^.]*/g,'').replace(/banco nunca pede senha/g,'')); var notif=/compra aprovada|compra no cartao|pagamento recebido|pix recebido/.test(t)&&!/link|clique|senha|codigo|confirme|atualize/.test(t); var combo=!notif&&!eduPuro&&((novoNumero&&dinheiro)||(autoridade&&(link||dinheiro))||(/premio|ganhou|credito|emprestimo/.test(t)&&(dinheiro||link))||(/mae|pai|filha|filho|hospital/.test(t)&&/conta do|chave de|amigo|mecanico|vizinha/.test(t)&&dinheiro)||(/alvara|custas|guia de liberacao|recolha/.test(t))||(/honorarios/.test(t)&&dinheiro&&(/urgente|agora|hoje|chave|link|http/.test(t)))||(/frete|emprego|vaga/.test(t)&&/cnh|documento|kit|recarga|sozinho/.test(t))||(/credito|emprestimo/.test(t)&&/garantia|prestamista|caucao|taxa/.test(t))||(/investimento|dobra|lucro garantido|retorno garantido/.test(t)&&dinheiro)||(/(mae|pai|filho|filha)/.test(t)&&/(passa|envia|manda) \d/.test(t))||(/perdi|perdeu|quebrei|hospital|carro/.test(t)&&/conta d|chave d|vizinha|amigo|mecanico/.test(t)&&/manda|deposit|transfir|\d{3,}/.test(t)));
+ if((notif||eduPuro)&&!crit.length&&!/transfir|de volta|chave|manda|paga|deposita/.test(t)){sinais=[];score=0}
+ var sem=intencaoGolpe(t);
+ var avisoPuro=/nunca (compartilh|passe|informe|pague)|banco (nunca|nao) pede|alerta de golpe|loja oficial|reuniao da escola|^(paguei|depositei|mandei|transferi|recebi|guardei) |aplicativo da (escola|igreja)/.test(t)&&!/(me (fala|diz|passa|informa)|qual e a sua|revela|transfir|deposita|entre em|entra em|acesse|clique)/.test(t);
+ if(!avisoPuro&&(sem.crit||sem.combo)){if(sem.crit&&crit.indexOf(sem.sinais[0])<0)crit.push(sem.sinais[0]);sem.sinais.forEach(function(x){if(sinais.indexOf(x)<0)sinais.push(x)});score=Math.max(score,sem.score);combo=combo||sem.combo}
+ return {crit:crit,sinais:sinais,score:score,combo:combo}}
 function vereditoHTML(nivel,titulo,lista){
  var cls=nivel==='r'?'r':(nivel==='y'?'y':'n');
  return '<div class="sem '+cls+'" role="status">'+titulo+'</div>'
@@ -301,7 +347,7 @@ var TRAIN=[
 ["Cuidado com golpe: banco nunca pede senha nem código.",0,"Alerta educativo: não pede nada a você."],
 ["Boleto da escola vence hoje, já deixei na mesa.",0,"Boleto esperado, sem link de mensagem: pague pelo canal que você já conhece."],
 ["Pix recebido de R$ 200, obrigado filho.",0,"Dinheiro que caiu, sem pedido: confira no aplicativo do banco."]];
-function renderTrain(){var el=document.getElementById('trainBox');var ordem=[0,7,1,8,2,9,3,10,4,11,5,6];el.innerHTML=ordem.map(function(i){var x=TRAIN[i];return '<div class="card"><h3>Mensagem '+(i+1)+' de 12</h3><p>“'+esc(x[0])+'”</p><div class="row"><button class="dark" onclick="trainAns('+i+',1,this)">É golpe / parar</button><button class="light" onclick="trainAns('+i+',0,this)">Parece normal</button></div><p id="trainFb'+i+'" role="status" aria-live="polite"></p></div>'}).join('')}
+function renderTrain(){var el=document.getElementById('trainBox');var ordem=TRAIN.map(function(_,i){return i}).sort(function(){return Math.random()-.5});el.innerHTML=ordem.map(function(i,pos){var x=TRAIN[i];return '<div class="card"><h3>Mensagem '+(i+1)+' de 12</h3><p>“'+esc(x[0])+'”</p><div class="row"><button class="dark" onclick="trainAns('+i+',1,this)">É golpe / parar</button><button class="light" onclick="trainAns('+i+',0,this)">Parece normal</button></div><p id="trainFb'+i+'" role="status" aria-live="polite"></p></div>'}).join('')}
 function trainAns(i,v,btn){var x=TRAIN[i];var ok=v===x[1];document.getElementById('trainFb'+i).innerHTML='<b>'+(ok?'Isso mesmo.':'Cuidado — reveja.')+'</b> '+esc(x[2])}
 renderTrain();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}

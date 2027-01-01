@@ -26,3 +26,5 @@ Home reordenada (pacto em 2º, já paguei em largura total), botões grandes com
 ## 01/01/2027 — piloto publicado por decisão do autor
 
 Teste com idosos/pessoas reais depois do piloto publicado, acompanhado. Nota fiscal externo anterior centro 7,7 / geral 7,8 registrada como observação. Aplicado: expiração automática de notícias (30 dias), corpus 136 golpes + 60 legítimas únicas com matriz R/Y/N e exit de falha, detector corrigido (dígitos preservados, homóglifos, sequestro/foto de cartão/arquivo, link/cadastro), treino fictício, PWA/offline, contraste e voltar do Android. Atualização completa: GitHub, link oficial e documentação.
+
+- 01/01/2027: camada semântica anti-paráfrase no detector; corpus ampliado com paráfrases novas.

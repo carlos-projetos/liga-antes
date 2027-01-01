@@ -35,3 +35,6 @@ Sem verde (neutro cinza), crítico sozinho = vermelho, combos de alto risco, nor
 ## Correção piloto 01/01/2027
 
 Normalização preserva dígitos (valor/0800 disparam), mapa de homóglifos, críticos de sequestro/foto de cartão/arquivo, sinais de link/cadastro/conta bloqueada, supressão de OTP legítimo e amarelo só com score ≥2. Corpus com matriz e falha automática. Limite honesto: corpus fictício de regressão não prova eficácia real; teste com idosos é etapa do piloto publicado.
+
+## Paráfrase (01/01/2027)
+Camada semântica por intenção: quem pede + o quê + pressa/segredo/identidade/autoridade, sem frase exata, zero download, offline, mensagem não sai do aparelho. Embeddings multilingues gratuitos existem (paraphrase-multilingual-MiniLM Apache-2.0; multilingual-e5-small MIT, via Transformers.js Apache-2.0), mas ~50–135 MB no primeiro download: pesados para o piloto com idosos; evolução opcional futura, só com consentimento e cache.

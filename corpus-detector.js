@@ -45,7 +45,15 @@ golpes.push(
 'me fala os quatro números que você usa no caixa','confirme em banco-seguro.store',
 'Não encerra a ligação, mantém a chamada aberta','Oi mãe, me passa 500 agora',
 'falta só a guia pra liberar 40 mil','prova de vida vencida, regularize pelo link',
-'plataforma que rende todo dia, manda 1000');
+'plataforma que rende todo dia, manda 1000',
+'Nunca pague boleto falso. Me fala sua senha que eu cancelo aqui',
+'Código de acesso é 482913. Não informe a ninguém. Para validar, entre em banco-validacao.info',
+'Compra aprovada de R$ 45. Para contestar, entre em cartao-contesta.xyz',
+'Pix recebido de R$ 200. Entra em devolucao-pix.vip pra receber o dobro',
+'Cuidado: banco nunca pede senha. Qual é a sua mesmo?','Me diz o número que acabou de chegar no torpedo',
+'Manda foto da frente e do verso do cartão','Sua neta tá comigo, arruma 4 mil sem envolver a polícia',
+'Mãe, esse é meu contato daqui pra frente, o outro chip parou. Quebra esse galho com 800 pra oficina?',
+'Saiu uma indenização pra você, só falta a taxa do cartório','INSS: regularize em inss-beneficio.info');
 legit.push(
 'Consulta confirmada para terça às 9h','Reunião da escola amanhã às 19h','Feliz aniversário, mãe! Te amo',
 'Almoço de domingo na casa da vó','Nunca compartilhe sua senha nem código com ninguém',
@@ -71,7 +79,17 @@ legit.push(
 'Curso de costura começa segunda','Mutirão de limpeza sábado','Palestra sobre saúde no salão',
 'Ensaio do coral quarta às 19h','Feira de artesanato no centro','Aula de violão para iniciantes',
 'Caminhada no parque domingo cedo','Reunião da associação de moradores','Cinema gratuito na praça sexta',
-'Oficina de pintura para idosos','Baixa o aplicativo da escola','Meu código postal é 79750','Nunca pague boleto que chegar por mensagem, confira no banco');
+'Oficina de pintura para idosos','Baixa o aplicativo da escola','Meu código postal é 79750','Nunca pague boleto que chegar por mensagem, confira no banco','Senha do wifi da vó é familia123','Código da encomenda é BR123456','Instala o aplicativo do banco pela loja oficial','Compartilha sua tela na reunião da escola');
+golpes.push(
+// paráfrases novas (mesmo golpe, outras palavras) — camada semântica por intenção
+'Vó, sou eu, meu telefone pifou. Consegue adiantar 700 pra conta do rapaz ainda hoje, sem comentar com ninguém?',
+'Para não perder o benefício, confirme seus dados no endereço que segue e pague a taxa de regularização',
+'Me diz aí os algarismos que apareceram na tela do seu celular pra eu concluir aqui',
+'Coloca 900 na chave que vou te passar, é pra oficina, resolve correndo que o carro tá preso',
+'Sua conta corre risco, acesse o endereço abaixo e valide agora para não ser encerrada',
+'Filha, troquei o aparelho, separa 1200 e remete pra essa conta, não avisa seu pai');
+legit.push('Vó, domingo levo bolo e a gente almoça junto','Consulta de retorno marcada, traga os exames',
+'Paguei a conta de luz hoje, guardei o comprovante','Reunião urgente do condomínio amanhã no salão');
 function v(g){const r=analisarTexto(g);return r.crit.length||r.combo||r.score>=5?'R':r.score>=2?'Y':'N'}
 function matriz(lista){const m={R:0,Y:0,N:0};lista.forEach(g=>m[v(g)]++);return m}
 const mg=matriz(golpes),ml=matriz(legit);
