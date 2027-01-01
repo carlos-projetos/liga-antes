@@ -25,7 +25,12 @@ golpes.push(
 'preciso de dinheiro emprestado urgente, sou seu filho, número novo','sеnha por favor, manda agora',
 'faz pіx de 500 urgente, troquei de numero','ligue 0800 123 456 e informe sua senha',
 'R$ 100 de taxa para liberar seu benefício, pague agora','manda 1000 reais para a conta segura',
-'500 reais de garantia do empréstimo, deposita hoje','honorários urgentes, chave Pix para liberar o processo');
+'500 reais de garantia do empréstimo, deposita hoje','honorários urgentes, chave Pix para liberar o processo',
+'confirme os seis dígitos que chegaram por SMS','me passa os números que chegaram aí',
+'celular caiu na água, acerta 750 com o rapaz da oficina','retorno de 30% ao mês garantido, comece com 1000',
+'comprovante enviado, pode liberar a moto','instale pelo arquivo que segue','acesse caixa-atualiza[.]com e confirme',
+'me fala a senh a do banco','seu filho está com a gente, nada de polícia, deposita 5000',
+'cripto com lucro garantido, manda Pix hoje','molhou o celular, esse é outro número, manda 400');
 legit.push(
 'Consulta confirmada para terça às 9h','Reunião da escola amanhã às 19h','Feliz aniversário, mãe! Te amo',
 'Almoço de domingo na casa da vó','Nunca compartilhe sua senha nem código com ninguém',
@@ -40,7 +45,18 @@ legit.push(
 'Seu exame de sangue ficou pronto no laboratório','Aula de hoje cancelada, reposição sábado',
 'Parabéns, você foi selecionada para a turma de dança','Conta de luz chegou, vence dia 20',
 'Filho, domingo almoço aqui, traz a sobremesa','Grupo de oração: encontro hoje às 18h',
-'Banco informa: compra aprovada no cartão final 1234');
+'Banco informa: compra aprovada no cartão final 1234',
+'Cuidado com golpe: banco nunca pede senha nem código','Compra aprovada de R$ 45 no mercado',
+'Pagamento recebido, obrigado','Reunião de pais amanhã às 19h na escola','Consulta do dentista remarcada para sexta',
+'Feliz dia das mães, te amo','Treino de futebol sábado às 8h','Conta de água vence dia 15',
+'Encomenda chegou, está na portaria','Aula de informática terça às 14h','Grupo da igreja: culto domingo',
+'Exame marcado para segunda às 7h','Aniversário da neta sábado, traz bolo','Feira livre domingo de manhã',
+'Ônibus escolar passa às 6h30','Reunião do bairro quinta às 20h','Vacina no posto sábado de manhã',
+'Biblioteca abre às 8h','Jogo do Brasil domingo às 16h','Churrasco em família no feriado',
+'Curso de costura começa segunda','Mutirão de limpeza sábado','Palestra sobre saúde no salão',
+'Ensaio do coral quarta às 19h','Feira de artesanato no centro','Aula de violão para iniciantes',
+'Caminhada no parque domingo cedo','Reunião da associação de moradores','Cinema gratuito na praça sexta',
+'Oficina de pintura para idosos');
 function v(g){const r=analisarTexto(g);return r.crit.length||r.combo||r.score>=5?'R':r.score>=2?'Y':'N'}
 function matriz(lista){const m={R:0,Y:0,N:0};lista.forEach(g=>m[v(g)]++);return m}
 const mg=matriz(golpes),ml=matriz(legit);

@@ -28,7 +28,7 @@ Arquivo versionado com pelo menos 180 casos: golpes clássicos e com evasão, le
 
 Sem fetch/XHR/analytics/cookie de terceiro no arquivo atual. Texto colado só em memória; contador local inteiro em localStorage. Antes de colar, apagar senha, código, CPF, chave Pix e endereço. Teclado e área de transferência do celular podem guardar o que foi colado — a página não controla isso e deve dizer.
 
-## Correção aplicada localmente em 01/01/2027 (não publicada)
+## Correção aplicada localmente em 01/01/2027 (piloto publicado)
 
 Sem verde (neutro cinza), crítico sozinho = vermelho, combos de alto risco, normalização (p1x/c0digo/espaçado), entidades (valor, domínio nu, .apk, QR), guarda de texto educativo, perguntas com NÃO SEI e crítico SIM = vermelho. Corpus adversarial da equipe: 14 golpes testados saíram vermelho/amarelo forte após ajuste de combos, legítimas neutras. Falta corpus versionado de 180 casos e teste com idosos no aparelho para declarar pronto.
 
