@@ -246,8 +246,8 @@ var SINAIS=[
 function intencaoGolpe(t){
  var pedir=/(manda|envia|transfir|deposit|pag|passa|adianta|emprest|acerta|resolve|libera|coloca|joga|remete|quero|preciso|arruma|separa)/;
  var valor=/(pix|chave|conta|dinheiro|valor|reais|r\$|\d{2,}|boleto|guia|taxa|custas|honorarios|garantia)/;
- var credencial=/(senha|codigo|digitos|token|palavra de acesso|numeros que (chegaram|vieram)|o que chegou (ai|no celular|por sms|no torpedo))/;
- var pedirCred=/(fala|diz|passa|informa|confirma|revela|dita|repete|manda|envia|qual e|me da)/;
+ var credencial=/(senha|codigo|cod\.|digitos|token|palavra de acesso|numero secreto|sequencia que|numeros do (seu )?cartao|leia em voz alta|o que apareceu na tela|numeros que (chegaram|vieram)|o que chegou (ai|no celular|por sms|no torpedo))/;
+ var pedirCred=/(fala|diz|passa|informa|confirma|revela|dita|repete|manda|envia|qual e|me da|leia|digite|digita)/;
  var pressa=/(urgente|agora|hoje|imediat|rapido|antes que|ultima chance|expira|vence|nao demora|correndo)/;
  var segredo=/(segredo|nao conta|nao fala|nao liga|nao comenta|so entre|entre nos|sem avisar|sem envolver|nada de policia|nao chama)/;
  var identidade=/(troquei|mudei|outro numero|numero novo|novo numero|outro aparelho|outro celular|chip|perdi|quebrei|molhou|caiu na agua|esse contato|fala comigo por aqui)/;
@@ -263,12 +263,12 @@ function intencaoGolpe(t){
   link:link.test(t),remoto:remoto.test(t),familia:familia.test(t)};
  var sinais=[],score=0,combo=false,crit=false;
  if(s.cred){crit=true;sinais.push('Pede senha ou código, mesmo com outras palavras')}
- if(s.valor&&(s.pressa||s.segredo||s.identidade||s.autoridade||s.familia)){combo=true;sinais.push('Pedido de dinheiro com pressa, segredo ou identidade nova')}
+ if(s.valor&&(s.pressa||s.segredo||s.identidade||s.autoridade)){combo=true;sinais.push('Pedido de dinheiro com pressa, segredo ou identidade nova')}
  if(s.link&&(s.autoridade||s.ameaca||s.premio||/contesta|regulariz|atualiz|confirm|valid|devolu/.test(t))){combo=true;sinais.push('Link ligado a banco, benefício, prêmio ou contestação')}
  if(s.remoto&&/(suporte|tela|quadrad|desenho|autoriz|aprova|pagar|pix|banco)/.test(t)){combo=true;sinais.push('Pede instalar, mostrar a tela ou aprovar pelo celular')}
  if(s.valor)score+=2; if(s.pressa)score+=1; if(s.segredo)score+=2;
  if(s.identidade)score+=2; if(s.ameaca)score+=2; if(s.premio)score+=2;
- return {sinais:sinais,score:score,combo:combo,crit:crit};
+ return {sinais:sinais,score:(s.valor||s.cred||s.link||s.remoto)?score:0,combo:combo,crit:crit};
 }
 function analisarTexto(txt){
  var t=norm(txt),crit=[],sinais=[],score=0;
@@ -285,8 +285,8 @@ function analisarTexto(txt){
  if((notif||eduPuro)&&!crit.length&&!/transfir|de volta|chave|manda|paga|deposita/.test(t)){sinais=[];score=0}
  var sem=intencaoGolpe(t);
  var avisoPuro=/nunca (compartilh|passe|informe|pague)|banco (nunca|nao) pede|alerta de golpe|loja oficial|reuniao da escola|^(paguei|depositei|mandei|transferi|recebi|guardei) |aplicativo da (escola|igreja)/.test(t)&&!/(me (fala|diz|passa|informa)|qual e a sua|revela|transfir|deposita|entre em|entra em|acesse|clique)/.test(t);
- if(!avisoPuro&&(sem.crit||sem.combo)){if(sem.crit&&crit.indexOf(sem.sinais[0])<0)crit.push(sem.sinais[0]);sem.sinais.forEach(function(x){if(sinais.indexOf(x)<0)sinais.push(x)});score=Math.max(score,sem.score);combo=combo||sem.combo}
- return {crit:crit,sinais:sinais,score:score,combo:combo}}
+ if(!avisoPuro){if(sem.crit&&crit.indexOf(sem.sinais[0])<0)crit.push(sem.sinais[0]);sem.sinais.forEach(function(x){if(sinais.indexOf(x)<0)sinais.push(x)});score=Math.max(score,sem.score);combo=combo||sem.combo}
+ crit=crit.filter(function(x,i){return crit.indexOf(x)===i});sinais=sinais.filter(function(x,i){return sinais.indexOf(x)===i&&crit.indexOf(x)<0});if((crit.length||combo)&&!sinais.length&&!crit.length)sinais.push('Combinação de sinais de golpe');return {crit:crit,sinais:sinais,score:score,combo:combo}}
 function vereditoHTML(nivel,titulo,lista){
  var cls=nivel==='r'?'r':(nivel==='y'?'y':'n');
  return '<div class="sem '+cls+'" role="status">'+titulo+'</div>'
