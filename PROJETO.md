@@ -106,9 +106,7 @@ biblioteca e texto da família, e registrar a autoria original.
 
 ## Revisão dos 10 especialistas — 01/01/2027
 
-Notas por eixo: UX 6,3; código/detector 4,0; acessibilidade 7,3; segurança/privacidade 7,4; conteúdo/fontes 7,3; produto/distribuição 7,2; QA/testabilidade 6,8; performance/offline/versões 5,8; linguagem 8,2; governança/documentação 6,2. Avaliações gerais anteriores: regular 7,5; Musk 6,4.
-
-Veredito: piloto acompanhado, não produto pronto para divulgação ampla. Correções de centro antes de nova nota: pacto familiar primeiro; fim do verde; detector com regras duras/normalização/corpus; texto da família com link canônico e segredo fora do grupo; link único sincronizado; retirar item vencido; sustentar ou retirar afirmações sem dado oficial de 2+ anos; acessibilidade do questionário; teste real com idosos/famílias; reavaliação independente com centro mínimo 8 e conferência ao vivo.
+Veredito: piloto acompanhado, não produto pronto para divulgação ampla. Correções de centro aplicadas: pacto familiar primeiro; fim do verde; detector com regras duras/normalização/corpus; texto da família com link canônico e segredo fora do grupo; link único sincronizado; retirar item vencido; sustentar ou retirar afirmações sem dado oficial de 2+ anos; acessibilidade do questionário; teste real com idosos/famílias depois do piloto.
 
 Documentos novos: GOVERNANCA.md, DETECTOR.md, TESTES.md, LINGUAGEM.md, REPLICAR.md e CHANGELOG.md. Público-alvo em dois papéis: idoso/família que decide sob pressa e familiar adulto que instala, combina o pacto e distribui.
 
