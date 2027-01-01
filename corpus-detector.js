@@ -36,7 +36,16 @@ golpes.push(
 'espelha sua tela pra mim','instala aí o aplicativo que mandei','aponte a câmera para o quadradinho e autorize',
 'me fala sua palavra de acesso','confirme os algarismos que chegaram','me passa a 5enha',
 'esse contato é meu agora, passa 600 pra essa chave','benefício suspenso, confirme em inss-confirma.app',
-'não desligue, fique na linha e informe o código','sua conta foi invadida, confirme os dados no link');
+'não desligue, fique na linha e informe o código','sua conta foi invadida, confirme os dados no link',
+'Seu código de acesso é 123456, não informe a ninguém. Agora transfere 500 pra essa chave',
+'Pix recebido de R$ 200. Transfere de volta 500 pra essa chave agora',
+'Cuidado: banco nunca pede senha. Revela a tua pra eu cancelar',
+'Sua menina tá aqui comigo, quero 4 mil pra soltar ela','transfere para a conta espelho agora',
+'Deixa eu ver sua tela','Instale aplicativo de suporte','aponta pro desenho quadrado e aprova',
+'me fala os quatro números que você usa no caixa','confirme em banco-seguro.store',
+'Não encerra a ligação, mantém a chamada aberta','Oi mãe, me passa 500 agora',
+'falta só a guia pra liberar 40 mil','prova de vida vencida, regularize pelo link',
+'plataforma que rende todo dia, manda 1000');
 legit.push(
 'Consulta confirmada para terça às 9h','Reunião da escola amanhã às 19h','Feliz aniversário, mãe! Te amo',
 'Almoço de domingo na casa da vó','Nunca compartilhe sua senha nem código com ninguém',
@@ -62,7 +71,7 @@ legit.push(
 'Curso de costura começa segunda','Mutirão de limpeza sábado','Palestra sobre saúde no salão',
 'Ensaio do coral quarta às 19h','Feira de artesanato no centro','Aula de violão para iniciantes',
 'Caminhada no parque domingo cedo','Reunião da associação de moradores','Cinema gratuito na praça sexta',
-'Oficina de pintura para idosos');
+'Oficina de pintura para idosos','Baixa o aplicativo da escola','Meu código postal é 79750','Nunca pague boleto que chegar por mensagem, confira no banco');
 function v(g){const r=analisarTexto(g);return r.crit.length||r.combo||r.score>=5?'R':r.score>=2?'Y':'N'}
 function matriz(lista){const m={R:0,Y:0,N:0};lista.forEach(g=>m[v(g)]++);return m}
 const mg=matriz(golpes),ml=matriz(legit);
