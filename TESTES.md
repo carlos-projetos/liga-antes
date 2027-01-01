@@ -26,3 +26,6 @@ Data, versão/hash, corpus n/versão, matriz, aparelhos/navegadores, perfil resu
 ## Rodada piloto 01/01/2027
 
 Corpus de regressão versionado `corpus-detector.js`: 136 golpes fictícios únicos + 60 legítimas únicas (padrões de fontes oficiais; não são mensagens reais de vítimas). Matriz: golpes R127/Y9/N0; legítimas R0/Y2/N58. Script falha (exit 1) se golpe cair neutro ou legítima vermelha. Teste com idosos: depois do piloto publicado, acompanhado, com reteste em grupo separado.
+
+## Rodada da noite — 01/01/2027
+Comandos: `node corpus-detector.js` e `node holdout-detector.js` (exit 1 se golpe inequívoco cair neutro acima do limite ou legítima dura cair vermelha). Corpus fictício: 168 golpes R158/Y10/N0; 71 legítimas R0/Y4/N67. Holdout não visto: 61 golpes R58/Y3/N0; 30 legítimas R0/Y7/N23 (amarelo em pedido familiar de Pix é cautela, não bloqueio). Confirmações com conjuntos novos (40/20) dentro do critério. Limite honesto: paráfrase nova ainda pode escapar do detector de regras — por isso o resultado neutro nunca garante segurança e o pacto familiar é o centro. Teste real com idosos/famílias é depois do piloto publicado, acompanhado, com reteste em grupo separado.

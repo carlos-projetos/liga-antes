@@ -2,7 +2,7 @@
 
 **Antes do Pix, liga pra família.** Aplicativo social gratuito anti-golpe, sem cadastro e sem envio da mensagem colada a servidor.
 
-**Estado em 01/01/2027: piloto acompanhado.** Avaliações independentes deram 7,5 e 6,4; centro abaixo de 8 reprova para apresentação pública ampla como produto pronto. Correções obrigatórias estão em [`GOVERNANCA.md`](GOVERNANCA.md), [`DETECTOR.md`](DETECTOR.md) e [`TESTES.md`](TESTES.md).
+**Estado em 01/01/2027: piloto acompanhado em Nova Andradina – MS.** Teste com idosos e famílias é depois do piloto publicado, acompanhado. Desenho, limites e testes em [`GOVERNANCA.md`](GOVERNANCA.md), [`DETECTOR.md`](DETECTOR.md) e [`TESTES.md`](TESTES.md).
 
 - Link canônico recomendado: https://carlos-projetos.github.io/liga-antes/
 - Só no GitHub (decisão do autor): Netlify divergente não é link oficial, não divulgar.
@@ -17,3 +17,5 @@ Autoria: Carlos Eduardo Azevedo Rodrigues, Nova Andradina – MS. Licença de us
 ## Piloto publicado — 01/01/2027
 
 Decisão do autor: publicar como **piloto em Nova Andradina**; teste com idosos e famílias é **depois** do piloto no ar, acompanhado. Correções aplicadas nesta rodada: navegação que não quebra no link de pular, detector sem sinal morto por normalização, escapes e falso positivo corrigidos, corpus de regressão com matriz e falha automática, notícias com expiração automática em 30 dias, treino com 12 mensagens fictícias, offline/PWA e contraste. Projeto social, sem propaganda e sem monetização. No público, só fontes seguras e checadas, com fonte e link em cada caso.
+
+Rodada 01/01/2027 (noite): questionário de 10 perguntas (inclui autorizar operação no aplicativo do banco, emprestar conta/cartão/nome e comprovante falso), detector por intenção com holdout de paráfrases não vistas, texto colado apagado ao sair da tela, voz por seção e por item, letra maior em três tamanhos, tela de emergência com 190 no topo e pós-golpe completo, fontes primárias sem login. Corpus e holdout são fictícios de regressão — não provam eficácia real.

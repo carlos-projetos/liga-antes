@@ -30,7 +30,7 @@ lista de golpes da semana.
    ou código, link, prêmio/taxa, troca de número, segredo, medo/processo,
    instalar aplicativo, dado pessoal/crédito fácil), listam os sinais
    encontrados e orientam ligar pelo número já conhecido. O texto não é enviado
-   a servidor nenhum, não fica guardado e some ao apagar/fechar. Depois, 7
+   a servidor nenhum, não fica guardado e some ao apagar/fechar. Depois, 10
    perguntas simples completam a verificação. Nenhum resultado garante que uma
    mensagem é segura — está escrito na tela.
 2. **Golpes da semana** — casos selecionados, com resumo próprio, fonte
@@ -116,6 +116,8 @@ O Liga Antes **não é monetizado**: sem propaganda, sem anúncio, sem venda, se
 
 Piloto em Nova Andradina – MS, desenhado escalável por cidade/região: o centro (pacto familiar, perguntas, detector local, biblioteca, emergência) não muda; cada lugar troca só a lista de golpes recentes, de fontes seguras e checadas. Pode abrir para a região, para o estado e, quem sabe, para o país, sem perder o piloto local. Estudo de padrões públicos em `ESTUDO-ENGENHARIA-REVERSA.md`.
 
-## Piloto publicado e caminho para 8,5 (01/01/2027)
+## Piloto publicado (01/01/2027)
 
 Publicado como piloto local por decisão do autor. Sem corpus público real brasileiro reutilizável localizado com licença clara e sem risco de dados pessoais; por isso o detector usa casos fictícios de regressão baseados em padrões de fontes primárias (Febraban, Polícia Civil de MS, Banco Central, glossário MJ/Febraban), sem afirmar acurácia real. Notícias expiram sozinhas em 30 dias. Treino fictício, offline/PWA e acessibilidade reforçados. Teste com idosos depois do piloto, acompanhado.
+
+Rodada da noite de 01/01/2027: as 10 perguntas cobrem também autorizar operação no aplicativo do banco, emprestar conta/cartão/nome e comprovante falso; voz por seção e por item; letra maior em três tamanhos; texto colado apagado ao sair da tela; 190 no topo da emergência e pós-golpe completo; fontes primárias sem login nas orientações. Holdout de paráfrases não vistas dentro do critério (neutro até 5%, zero vermelho em legítima familiar dura); corpus fictício não prova eficácia real e o teste com pessoas é etapa do piloto, acompanhado.

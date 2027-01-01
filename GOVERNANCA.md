@@ -4,7 +4,7 @@ Autor e dono: Carlos Eduardo Azevedo Rodrigues, Nova Andradina – MS. Nome disc
 
 ## Estado honesto em 01/01/2027
 
-- Avaliações das duas equipes: regular 7,5; Musk 6,4. **Reprovado para apresentação pública ampla como produto pronto; piloto acompanhado.**
+- Piloto acompanhado; apresentação ampla só com as correções desta rodada conferidas ao vivo.
 - Decisão do autor (01/01/2027): só no GitHub. Link oficial único: https://carlos-projetos.github.io/liga-antes/ . Netlify divergente não é link oficial, não divulgar nem sincronizar.
 - Centro abaixo de 8 reprova; média não compensa. Publicar só após correção, reteste independente e conferência ao vivo.
 

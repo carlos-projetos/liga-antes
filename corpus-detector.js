@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path');
 const h=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const js=h.split('<script>')[1].split('</script>')[0];
-global.document={getElementById:id=>({innerHTML:'',textContent:'',href:'',value:'',style:{},classList:{toggle:()=>false,add(){},remove(){}},setAttribute(){},focus(){},scrollIntoView(){},querySelector:()=>null}),querySelectorAll:()=>[],body:{classList:{add(){},toggle:()=>false}}};
+global.document={getElementById:id=>({innerHTML:'',textContent:'',href:'',value:'',style:{},classList:{toggle:()=>false,add(){},remove(){}},setAttribute(){},focus(){},scrollIntoView(){},querySelector:()=>null}),querySelectorAll:()=>[],addEventListener(){},hidden:false,body:{classList:{add(){},toggle:()=>false}}};
 global.window={addEventListener(){},scrollTo(){}};global.location={hash:''};global.history={replaceState(){},pushState(){}};global.navigator={};global.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 eval(js);
 const golpes=[],legit=[];

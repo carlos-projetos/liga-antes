@@ -14,7 +14,7 @@ O detector atual (10 regras de palavras) devolve verde/zero sinais em golpes rea
 2. Regras duras: pedir senha/código/token, QR/copia-e-cola para pagar/autorizar, compartilhar tela, instalar suporte/.apk = alerta alto mesmo sozinho.
 3. Combos de alto risco: número novo + dinheiro/segredo; link nu + banco/Correios/gov ou desbloquear/confirmar dados; prêmio/valor a receber + taxa/link/dados.
 4. Peso por sinal: palavra fraca (hoje, prazo) não soma até vermelho sozinha.
-5. Somar análise do texto + 7 perguntas num resultado final único; não parar em semáforo intermediário.
+5. Somar análise do texto + 10 perguntas num resultado final único; não parar em semáforo intermediário.
 6. Normalização antes das regras: minúsculas, sem acento, sem caracteres invisíveis, desfazer “p1x”, letras espaçadas/repetidas.
 7. Cobertura: número novo, código/SMS, QR, domínio nu, R$/reais/chave, não ligue/não desligue, benefício/encomenda, dados do cartão/documento/selfie.
 8. Guarda de negação: alerta legítimo “nunca compartilhe sua senha” não pontua como pedido de senha.
@@ -38,3 +38,8 @@ Normalização preserva dígitos (valor/0800 disparam), mapa de homóglifos, cr�
 
 ## Paráfrase (01/01/2027)
 Camada semântica por intenção: quem pede + o quê + pressa/segredo/identidade/autoridade, sem frase exata, zero download, offline, mensagem não sai do aparelho. Embeddings multilingues gratuitos existem (paraphrase-multilingual-MiniLM Apache-2.0; multilingual-e5-small MIT, via Transformers.js Apache-2.0), mas ~50–135 MB no primeiro download: pesados para o piloto com idosos; evolução opcional futura, só com consentimento e cache.
+
+## Rodada da noite — 01/01/2027
+Intenções críticas novas: autorizar/aprovar operação no aplicativo do banco; emprestar conta, cartão ou nome para receber e repassar (laranja), inclusive disfarçado; comprovante/print pedindo entregar ou liberar antes de o dinheiro cair; credencial pedida com outras palavras; mover saldo para conta indicada; mandar não procurar polícia nem família. Sinais novos: link sem domínio ("pelo link", "endereço abaixo"), ameaça institucional (protesto, CPF bloqueado, encomenda retida, benefício suspenso) e aparelho quebrado falando de outro. Guardas: aviso educativo legítimo ("banco nunca pede", OTP com "nunca informe") não pontua; "hoje" sozinho não fecha combo vermelho.
+
+Matrizes desta rodada (casos fictícios de regressão, não acurácia real): corpus 168 golpes R158/Y10/N0 e 71 legítimas R0/Y4/N67; holdout de paráfrases não vistas 61 golpes R58/Y3/N0 (neutro 0%) e 30 legítimas duras R0. Confirmações fiscais com conjuntos novos de 40 golpes/20 legítimas ficaram dentro do critério (neutro até 5%, zero vermelho em legítima). Holdout usado é queimado: próxima rodada exige conjunto novo.

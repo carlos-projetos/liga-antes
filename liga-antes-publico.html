@@ -26,6 +26,7 @@ li{margin:10px 0}footer{margin-top:36px;border-top:2px solid #ccc;padding-top:16
 #famMsg{display:none;background:#e6f4ea;border:2px solid #0b6e2f;border-radius:14px;padding:14px 16px;font-size:21px;font-weight:700;margin:14px 0}
 #stopVoice{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:none;background:#b00020;color:#fff;font-size:22px}
 body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{font-size:40px}body.bigfont .sem{font-size:32px}body.bigfont .big small{font-size:22px}body.bigfont h2{font-size:44px}body.bigfont .meta,body.bigfont .src,body.bigfont .hint{font-size:23px}body.bigfont .row button,body.bigfont .row a{font-size:25px}body.bigfont footer{font-size:23px}
+body.bigfont2{font-size:28px}body.bigfont2 .big{font-size:36px}body.bigfont2 .q{font-size:46px}body.bigfont2 .sem{font-size:36px}body.bigfont2 .big small{font-size:25px}body.bigfont2 h2{font-size:50px}body.bigfont2 .meta,body.bigfont2 .src,body.bigfont2 .hint{font-size:26px}body.bigfont2 .row button,body.bigfont2 .row a{font-size:28px}body.bigfont2 footer{font-size:26px}body.bigfont2 textarea{font-size:28px}
 @media(forced-colors:active){.big,.sem,.badge,.rule{forced-color-adjust:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}button:active{transform:none}}
 @media(max-width:560px){.logo{font-size:46px}.big{font-size:25px;padding:18px 16px}.ico{width:58px;height:58px;font-size:32px}.q{font-size:29px}.row{grid-template-columns:1fr}}
@@ -37,7 +38,7 @@ body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{fon
 <section id="home" class="screen on" aria-label="Início">
 <p class="hint">Toque em um botão abaixo:</p>
 <button class="big green" onclick="go('family')"><span class="ico" aria-hidden="true">💚</span><span>Combinar a palavra secreta com a família<small>O pacto que para o Pix do golpe</small></span></button>
-<button class="big red" onclick="go('check')"><span class="ico" aria-hidden="true">🛑</span><span>Recebi isso. É golpe?<small>7 perguntas simples, uma por vez</small></span></button>
+<button class="big red" onclick="go('check')"><span class="ico" aria-hidden="true">🛑</span><span>Recebi isso. É golpe?<small>10 perguntas simples, uma por vez</small></span></button>
 <button class="big dark" onclick="go('fell')"><span class="ico" aria-hidden="true">🚨</span><span>Já paguei / caí no golpe<small>Faça agora, sem vergonha</small></span></button>
 <button class="big yellow" onclick="go('week')"><span class="ico" aria-hidden="true">⚠️</span><span>Golpes recentes<small>Casos reais, com fonte e link</small></span></button>
 <button class="big blue" onclick="go('train')"><span class="ico" aria-hidden="true">🎯</span><span>Treinar sem risco<small>12 mensagens fictícias para praticar</small></span></button>
@@ -47,10 +48,10 @@ body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{fon
 <section id="check" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
 <h2 tabindex="-1">Recebi isso. É golpe?</h2>
 <p><b>Foi áudio, foto, ligação ou vídeo?</b> Responda as perguntas — não precisa colar nada.</p>
-<button class="big red" onclick="startQ()"><span class="ico" aria-hidden="true">❓</span><span>Começar as 7 perguntas<small>SIM, NÃO ou NÃO SEI</small></span></button>
+<button class="big red" onclick="startQ()"><span class="ico" aria-hidden="true">❓</span><span>Começar as 10 perguntas<small>SIM, NÃO ou NÃO SEI</small></span></button>
 <div id="qbox" aria-live="polite"></div>
 <h3>Um familiar quer conferir o texto?</h3>
-<p>Cole a mensagem e toque em analisar. A análise roda <b>só neste aparelho</b>: nada é enviado, nada fica guardado aqui. Apague senha, código, CPF e chave Pix antes de colar — o teclado do celular pode guardar o que foi colado.</p>
+<p>Cole a mensagem e toque em analisar. A análise roda <b>só neste aparelho</b>: nada é enviado, nada fica guardado aqui e o texto some ao sair desta tela ou fechar. Apague senha, código, CPF e chave Pix antes de colar — o teclado do celular pode guardar o que foi colado.</p>
 <label for="msg"><b>Mensagem recebida (opcional)</b></label>
 <textarea id="msg" maxlength="5000" autocomplete="off" spellcheck="off" autocorrect="off" autocapitalize="off" oninput="msgEdit()" aria-describedby="msgWarn" placeholder="Cole a mensagem aqui"></textarea>
 <p id="msgWarn" class="hint">Não cole senha nem código.</p>
@@ -73,13 +74,21 @@ body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{fon
 <p><a class="big blue" href="tel:"><span class="ico" aria-hidden="true">📞</span><span>Ligar para alguém da família<small>Abre o discador do celular</small></span></a></p></section>
 
 <section id="fell" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
-<h2 tabindex="-1">Já paguei. Faça agora:</h2><ol>
-<li><b>Avise o banco na hora</b> pelo aplicativo que você já usa ou pelo número atrás do cartão. Nunca pelo número da mensagem do golpe.</li>
-<li><b>Foi Pix? Conteste no aplicativo</b> e peça o <b>MED</b> (Mecanismo Especial de Devolução do Banco Central). Quanto antes, maior a chance. Não é garantia de devolução.</li>
-<li><b>Guarde tudo:</b> prints, número, chave Pix, comprovante e horário. Não apague a conversa.</li>
+<h2 tabindex="-1">Já paguei. Faça agora:</h2>
+<p><a class="big red" href="tel:190"><span class="ico" aria-hidden="true">🚨</span><span>Ligar 190 agora<small>Polícia Militar — emergência, ameaça ou crime acontecendo</small></span></a></p>
+<h3>Nos primeiros minutos</h3><ol>
+<li><b>Avise o banco na hora</b> pelo aplicativo que você já usa ou pelo número atrás do cartão. Nunca pelo número da mensagem do golpe. Anote data, hora e protocolo.</li>
+<li><b>Foi Pix? Conteste no aplicativo</b> e peça o <b>MED</b> (Mecanismo Especial de Devolução do Banco Central). Pode pedir em até 80 dias, mas quanto antes, maior a chance de bloquear o dinheiro. Não é garantia de devolução.</li>
+<li><b>Bloqueie cartão e conta</b> se passou senha, código ou foto do cartão. Troque as senhas de outro aparelho, se puder.</li>
+<li><b>Guarde tudo:</b> prints, número, chave Pix, comprovante e horário. Não apague a conversa.</li></ol>
+<h3>Depois, ainda hoje</h3><ol start="5">
 <li><b>Registre boletim de ocorrência</b> na delegacia ou na <a target="_blank" rel="noopener noreferrer" href="https://delegaciavirtual.ms.gov.br">Delegacia Virtual de MS (abre em outra aba)</a>.</li>
-<li><b>Avise a família</b> para ninguém mais pagar. Vergonha não ajuda; aviso rápido ajuda.</li></ol>
-<p><a class="big red" href="tel:190"><span class="ico" aria-hidden="true">🚨</span><span>Ligar 190 agora<small>Polícia Militar, emergência</small></span></a></p><p class="src">Fonte: Polícia Civil de MS e Banco Central (MED). <a target="_blank" rel="noopener noreferrer" href="https://www.pc.ms.gov.br/policia-civil-alerta-para-golpe-do-falso-advogado-em-mato-grosso-do-sul/">Ler alerta da Polícia Civil de MS (outra aba)</a></p></section>
+<li><b>Avise a família</b> para ninguém mais pagar. Vergonha não ajuda; aviso rápido ajuda.</li>
+<li><b>Se emprestou conta/cartão ou abriram conta em seu nome:</b> avise o banco, registre no boletim e confira suas contas e empréstimos no Registrato do Banco Central, pelo site oficial digitado por você.</li>
+<li><b>Se clonaram seu WhatsApp:</b> avise os contatos por outro meio, tente recuperar pelo próprio aplicativo e nunca passe o código de recuperação a ninguém.</li>
+<li><b>Não pague “recuperador”</b> que prometer trazer o dinheiro de volta cobrando taxa antes — é o segundo golpe.</li>
+<li><b>Se o banco negar:</b> reclame na ouvidoria do banco com o protocolo e, depois, no Banco Central e no consumidor.gov.br, digitados por você.</li></ol>
+<p class="src">Fontes primárias, sem login: Polícia Civil de MS, Banco Central (MED) e Delegacia Virtual de MS. <a target="_blank" rel="noopener noreferrer" href="https://www.pc.ms.gov.br/policia-civil-alerta-para-golpe-do-falso-advogado-em-mato-grosso-do-sul/">Ler alerta da Polícia Civil de MS (outra aba)</a></p></section>
 
 <section id="train" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
 <h2 tabindex="-1">Treinar sem risco</h2><p>Mensagens fictícias. Toque no que você faria. Nada aqui é real.</p><div id="trainBox"></div></section>
@@ -106,18 +115,18 @@ body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{fon
 <script>
 var CANON="https://carlos-projetos.github.io/liga-antes/";
 var WEEK_LOCAL=[
-{t:"Homem denuncia golpe de empréstimo de R$ 11 mil em Nova Andradina",d:"Nova Andradina – MS • 29/12/2026",iso:"2026-12-29",s:"Caso local registrado na cidade, noticiado pelo jornal da cidade. Regra prática: empréstimo de verdade não pede Pix, taxa ou depósito antes de liberar o dinheiro. Pediu pagamento para liberar? Pare, não pague e confirme a empresa pelo telefone e endereço que você já conhece.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhjIYTfpLKF"},
+
 {t:"Golpe do falso frete atraiu caminhoneiros em MS; cinco casos em 2026",d:"Mato Grosso do Sul • 30/12/2026",iso:"2026-12-30",s:"Levantamento com a Polícia Civil reúne cinco casos em 2026 (Sidrolândia, Terenos, Ribas do Rio Pardo, Anastácio em 03/12 e Ponta Porã em 17/12): proposta de frete bem paga e urgente pelo WhatsApp atrai o motorista, que é rendido e mantido em cárcere enquanto o caminhão segue para a fronteira. Desconfie de pagamento acima do mercado e urgência, não aceite encontro em local isolado e confirme a empresa pelo telefone fixo e CNPJ antes de sair.",f:"Mídia MS (Midiamax)",u:"https://midiams.com.br/policial/golpe-do-falso-frete-atraiu-caminhoneiros-em-2026-cinco-casos-expoem-roubos-de-caminhoes-em-ms-com-destino-a-bolivia/"},
 {t:"Defensoria de MS alerta: golpistas usam nome da instituição contra vítimas das chuvas",d:"Nova Andradina e MS • 24/12/2026",iso:"2026-12-24",s:"A Defensoria atende de plantão a região de Nova Andradina, Batayporã, Ivinhema, Anaurilândia e Angélica e alerta que golpistas usam seu nome para pedir dinheiro ou dados. O serviço é gratuito: nunca pede Pix, depósito ou boleto.",f:"Giro67",u:"https://giro67.com.br/defensoria-mantem-plantao-em-12-regioes-de-ms-para-atender-vitimas-das-chuvas/"},
-{t:"Mulher perde mais de R$ 2,5 mil em fraude bancária em Nova Andradina",d:"Nova Andradina – MS • 23/12/2026",iso:"2026-12-23",s:"Fraude bancária registrada na cidade. Banco de verdade não pede Pix, senha ou código por mensagem.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhSdjj3kUyu"},
-{t:"Idosa cai no golpe do falso sorteio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",iso:"2026-12-18",s:"Jornal local noticiou idosa enganada por falso sorteio. Prêmio que pede Pix, link ou dado pessoal para liberar é golpe.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFLDGEcgy"},
-{t:"Motorista perde R$ 4 mil em golpe do falso prêmio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",iso:"2026-12-18",s:"No mesmo dia, outro caso de falso prêmio na cidade. Ninguém ganha prêmio sem participar — e prêmio de verdade não cobra taxa.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFF1hEb43"},
+
+
+
 {t:"Da voz clonada aos falsos advogados, golpes deixaram milhões em prejuízo em MS",d:"Mato Grosso do Sul • dezembro/2026",iso:"2026-12-15",s:"Balanço do ano: mais de 10 mil ocorrências de estelionato em MS em 2026 (Sejusp), voz clonada por inteligência artificial, falso prêmio e falso advogado — incluindo idosa de Nova Andradina que perdeu R$ 68,5 mil em março.",f:"Giro67",u:"https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"}];
 var WEEK_BR=[
-{t:"Multa eletrônica vira regra e abre espaço para golpe por SMS e WhatsApp",d:"Brasil • 01/01/2027",iso:"2027-01-01",s:"Desde 1º de janeiro a notificação de multa de trânsito é eletrônica, pelo aplicativo CNH do Brasil e pelo e-mail do gov.br. Com mais avisos no celular, aumenta o risco de mensagem falsa: notificação de verdade não chega por WhatsApp nem por SMS com link de pagamento. Chegou boleto ou link por mensagem? Não clique: abra você o aplicativo CNH do Brasil ou o Portal de Serviços da Senatran e confira lá.",f:"Revista Caminhoneiro",u:"https://www.revistacaminhoneiro.com.br/notificacao-eletronica-de-multas-passa-a-valer-em-todo-o-pais-desde-1-de-janeiro"},
-{t:"Mulher perde R$ 7.391 no golpe da falsa advogada em Grandes Rios",d:"Grandes Rios – PR • 29/12/2026",iso:"2026-12-29",s:"Golpistas se passaram pela advogada da vítima e pela sócia dela, pediram transferência entre contas da própria vítima e depois fizeram dois Pix, de R$ 500 e R$ 6.891. Advogado de verdade não pede para mexer em conta por telefone: desligue e ligue no número que você já conhece.",f:"Blog do Berimbau",u:"https://blogdoberimbau.com/grandes-rios-mulher-perde-mais-de-r-7-mil-no-golpe-do-falso-advogado/"},
-{t:"Falso 'Pix MEI' promete até R$ 5 mil e cobra taxa para liberar",d:"Brasil • 28/12/2026",iso:"2026-12-28",s:"Criminosos mandam mensagem por WhatsApp, SMS ou rede social dizendo que o CNPJ tem resgate ou crédito de até R$ 5 mil a receber. Quem clica é levado a entregar dados bancários ou pagar 'taxa de intermediação'. O Sebrae avisa: não há cadastro aberto para Pix MEI, o programa só começa em 2027, e crédito oficial nunca cobra taxa antecipada por Pix. Desconfie de link com pendência urgente no CNPJ e emita o DAS só no Portal do Empreendedor ou no App MEI.",f:"Agência Sebrae de Notícias (ASN Nacional), via Marca Legal",u:"https://marcalegal.com.br/ultimas-noticias/saiba-como-se-proteger-de-golpes-com-falso-pix-mei-e-cobrancas-indevidas/"},
-{t:"Falso advogado usa IA para simular audiência por vídeo",d:"Arapiraca – AL, Brasil • 24/12/2026",iso:"2026-12-24",s:"Criminosos usam dados reais do processo e inteligência artificial para imitar imagem e voz numa audiência falsa, dizem que a decisão foi favorável e cobram taxas para liberar o dinheiro. Ver rosto e ouvir voz na chamada não prova nada: desligue e confirme com seu advogado pelo número que você já tinha.",f:"Gazetaweb, reproduzido pela Rádio Vitório FM",u:"https://vitoriofm.com.br/criminosos-usam-inteligencia-artificial-para-simular-audiencias-e-aplicar-golpes-em-alagoas/"},
+{t:"Multa eletrônica vira regra e abre espaço para golpe por SMS e WhatsApp",d:"Brasil • 01/01/2027",iso:"2027-01-01",s:"Desde 1º de janeiro a notificação de multa de trânsito é eletrônica, pelo aplicativo CNH do Brasil e pelo e-mail do gov.br. Com mais avisos no celular, aumenta o risco de mensagem falsa: notificação de verdade não chega por WhatsApp nem por SMS com link de pagamento. Chegou boleto ou link por mensagem? Não clique: abra você o aplicativo CNH do Brasil ou o Portal de Serviços da Senatran e confira lá.",f:"Ministério dos Transportes (gov.br)",u:"https://www.gov.br/transportes/pt-br/assuntos/noticias/2026/12/notificacoes-de-multas-de-transito-passam-a-ser-digitais-a-partir-de-1o-de-janeiro-de-2027"},
+
+{t:"Falso 'Pix MEI' promete até R$ 5 mil e cobra taxa para liberar",d:"Brasil • 28/12/2026",iso:"2026-12-28",s:"Criminosos mandam mensagem por WhatsApp, SMS ou rede social dizendo que o CNPJ tem resgate ou crédito de até R$ 5 mil a receber. Quem clica é levado a entregar dados bancários ou pagar 'taxa de intermediação'. O Sebrae avisa: não há cadastro aberto para Pix MEI, o programa só começa em 2027, e crédito oficial nunca cobra taxa antecipada por Pix. Desconfie de link com pendência urgente no CNPJ e emita o DAS só no Portal do Empreendedor ou no App MEI.",f:"Sebrae — orientações sobre golpes ao MEI",u:"https://sebrae.com.br/empreendedores/guiaparaomei/ja-sou-mei/orientacoes-e-ferramentas-mei/orientacoes-sobre-golpes"},
+
 {t:"STJ alerta para o golpe do falso atendimento judicial",d:"Brasil • 23/12/2026",iso:"2026-12-23",s:"O STJ não atende pelo WhatsApp, não procura partes de processo e não pede pagamento, senha ou dado pessoal. Pedido de dinheiro para liberar valor de processo é golpe.",f:"STJ (Superior Tribunal de Justiça)",u:"https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/23122026-STJ-alerta-para-o-golpe-do-falso-atendimento-judicial.aspx"}];
 var GOV="https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf";
 var LIB=[
@@ -127,9 +136,9 @@ var LIB=[
 ["Falso banco / falsa central","“Sua conta foi invadida. Transfira para a conta segura.”","Ligação que pede senha, código, aplicativo ou transferência.","Desligue. Ligue você para o número atrás do cartão.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
 ["Pix urgente","“Paga agora, senão perde / senão acontece algo ruim.”","Pressa é a arma principal do golpe.","Pare 10 minutos e ligue para alguém da família antes de pagar.","Banco Central — MED / segurança do Pix","https://www.bcb.gov.br/content/estabilidadefinanceira/pix/FAQ_Participantes.pdf"],
 ["Link falso","“Clique aqui para confirmar, desbloquear ou receber.”","Link por SMS/WhatsApp com endereço parecido, mas diferente.","Não clique. Abra você o aplicativo ou digite o site oficial.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
-["Voz clonada","Áudio com a voz do filho, amigo ou advogado pedindo dinheiro.","Voz igual não prova mais quem é. Número diferente e pressa denunciam.","Ligue de volta no número conhecido e pergunte a palavra secreta.","Giro67 — golpes em MS em 2026","https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"],
+["Voz clonada","Áudio com a voz do filho, amigo ou advogado pedindo dinheiro.","Voz igual não prova mais quem é. Número diferente e pressa denunciam.","Ligue de volta no número conhecido e pergunte a palavra secreta.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
 ["Falso sorteio / prêmio","“Você ganhou! Pague só a taxa para receber.”","Prêmio sem participar e taxa para liberar.","Não pague. Prêmio de verdade não cobra para entregar.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
-["Encomenda / taxa falsa","“Sua encomenda foi retida. Pague a taxa neste link.”","Correios e Receita não cobram taxa por link de mensagem.","Confira só no aplicativo ou site oficial dos Correios, digitado por você.","ESET — golpe da taxa de liberação","https://www.eset.com/blog/pt/casa/seguranca-digital/golpe-taxa-liberacao-sites-falsos-cobram-pix-encomenda/"]];
+["Encomenda / taxa falsa","“Sua encomenda foi retida. Pague a taxa neste link.”","Correios e Receita não cobram taxa por link de mensagem.","Confira só no aplicativo ou site oficial dos Correios, digitado por você.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV]];
 var QUESTIONS=[
 {t:"Pediu dinheiro, Pix, boleto ou pagamento?",c:0},
 {t:"Veio de número novo ou desconhecido, mesmo com foto ou voz conhecida?",c:0},
@@ -137,23 +146,26 @@ var QUESTIONS=[
 {t:"Tem link para clicar, baixar aplicativo, escanear QR ou compartilhar a tela?",c:1},
 {t:"Pediu senha, código que chegou no celular, dado do cartão, documento ou selfie?",c:1},
 {t:"Prometeu prêmio, dinheiro liberado, emprego fácil ou vantagem boa demais?",c:0},
-{t:"Ameaçou você, pediu pressa, ou marcou encontro em lugar isolado?",c:1}];
+{t:"Ameaçou você, pediu pressa, ou marcou encontro em lugar isolado?",c:1},
+{t:"Pediu para você autorizar ou aprovar uma operação no aplicativo do banco?",c:1},
+{t:"Pediu para emprestar sua conta, cartão ou nome para receber e repassar dinheiro?",c:1},
+{t:"Mostrou comprovante ou print e pediu para entregar ou liberar algo antes de o dinheiro cair na sua conta?",c:1}];
 var FAM="Família, pacto nosso: pediu Pix ou boleto por mensagem, ninguém paga sem ligar para o número que já tinha salvo e confirmar com a nossa palavra secreta, combinada pessoalmente (não escrevam a palavra aqui). Pressa, segredo, link, senha ou código: pare, é sinal de golpe. Antes do Pix, liga pra família: "+CANON;
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:"#"}catch(e){return "#"}}
 function idadeDias(x){if(!x.iso)return 999;var d=new Date(x.iso+'T12:00:00');var hoje=new Date();hoje.setHours(12,0,0,0);return Math.round((hoje-d)/86400000)}
-function card(x){var n=idadeDias(x);var quando=n<0?'data futura':(n===0?'hoje':(n===1?'há 1 dia':'há '+n+' dias'));return '<div class="card"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.d)+' • '+quando+'</p><p>'+esc(x.s)+'</p><p class="src">Fonte: <b>'+esc(x.f)+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.u))+'" aria-label="Ler a matéria: '+esc(x.t)+' (abre em outra aba)">Ler a matéria →</a></p></div>'}
+function card(x){var n=idadeDias(x);var quando=n<0?'data futura':(n===0?'hoje':(n===1?'há 1 dia':'há '+n+' dias'));return '<div class="card"><h3>'+esc(x.t)+'</h3><button class="voice" onclick="ouvirCartao(this)">🔊 Ouvir este item</button><p class="meta">'+esc(x.d)+' • '+quando+'</p><p>'+esc(x.s)+'</p><p class="src">Fonte: <b>'+esc(x.f)+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.u))+'" aria-label="Ler a matéria: '+esc(x.t)+' (abre em outra aba)">Ler a matéria →</a></p></div>'}
 function renderWeek(id,lista){var ok=lista.filter(function(x){var n=idadeDias(x);return n>=0&&n<=30}).sort(function(a,b){return idadeDias(a)-idadeDias(b)});var el=document.getElementById(id);if(!ok.length){el.innerHTML='<div class="card"><p><b>Nenhum alerta novo nesta versão.</b> Veja os golpes mais comuns na Biblioteca.</p></div>';return}el.innerHTML=ok.map(card).join('')}
 renderWeek('weekLocal',WEEK_LOCAL);renderWeek('weekBr',WEEK_BR);
 (function(){var todos=WEEK_LOCAL.concat(WEEK_BR).filter(function(x){return idadeDias(x)>=0});var novo=Math.min.apply(null,todos.map(idadeDias));var el=document.getElementById('weekMeta');var base='Casos selecionados de fontes seguras e checadas, com resumo próprio, fonte nomeada, data e link para a matéria em cada item. Item com mais de 30 dias sai desta lista sozinho — nada é reembalado como novo.';el.textContent=(novo>7?'Sem caso novo confirmado há '+novo+' dias nesta versão. ':'')+base})();
-document.getElementById('lib').innerHTML=LIB.map(function(x){return '<div class="card"><h3>'+esc(x[0])+'</h3><p><b>Frase típica:</b> '+esc(x[1])+'</p><p><b>Sinal de alerta:</b> '+esc(x[2])+'</p><p><b>O que fazer:</b> '+esc(x[3])+'</p><p class="src">Fonte: <b>'+esc(x[4])+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x[5]))+'" aria-label="Ver a fonte de '+esc(x[0])+' (abre em outra aba)">Ver a fonte →</a></p></div>'}).join('');
+document.getElementById('lib').innerHTML=LIB.map(function(x){return '<div class="card"><h3>'+esc(x[0])+'</h3><button class="voice" onclick="ouvirCartao(this)">🔊 Ouvir este item</button><p><b>Frase típica:</b> '+esc(x[1])+'</p><p><b>Sinal de alerta:</b> '+esc(x[2])+'</p><p><b>O que fazer:</b> '+esc(x[3])+'</p><p class="src">Fonte: <b>'+esc(x[4])+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x[5]))+'" aria-label="Ver a fonte de '+esc(x[0])+' (abre em outra aba)">Ver a fonte →</a></p></div>'}).join('');
 document.getElementById('famText').textContent=FAM;
 document.getElementById('wa').href="https://wa.me/?text="+encodeURIComponent(FAM);
 var cur='home',qi=0,ans=[];
 var SCREENS=['home','check','week','family','fell','library','about','train'];
 function go(id,push){if(SCREENS.indexOf(id)<0)id='home';var s=document.getElementById(id);if(!s)return;document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});s.classList.add('on');cur=id;stopVoice();window.scrollTo(0,0);if(push!==false){try{history.pushState(null,'','#'+id)}catch(e){}}
  var h=s.querySelector('h2');if(h){h.focus({preventScroll:true})}else{document.getElementById('main').focus({preventScroll:true})}
- if(id==='about')mostrarContador();if(id!=='check'){var a=document.getElementById('analise');if(a)a.innerHTML=''}}
+ if(id==='about')mostrarContador();if(id!=='check'){limparColado()}}
 window.addEventListener('popstate',function(){var id=location.hash.replace('#','');go(SCREENS.indexOf(id)>=0?id:'home',false)});
 window.addEventListener('hashchange',function(){var id=location.hash.replace('#','');if(SCREENS.indexOf(id)>=0&&id!==cur)go(id,false)});
 function mostrarContador(){var el=document.getElementById('contadorLocal');if(!el)return;var n=0;try{n=+localStorage.getItem('ligaAntesVerificacoes')||0}catch(e){}el.textContent='Verificações concluídas neste aparelho: '+n+'.'}
@@ -161,9 +173,16 @@ function apagarContador(){try{localStorage.removeItem('ligaAntesVerificacoes')}c
 function contarVerificacao(){try{var n=(+localStorage.getItem('ligaAntesVerificacoes')||0)+1;localStorage.setItem('ligaAntesVerificacoes',String(n))}catch(e){}}
 function clearMsg(){document.getElementById('msg').value='';document.getElementById('analise').innerHTML='';document.getElementById('msgWarn').textContent='Não cole senha nem código.'}
 function msgEdit(){document.getElementById('analise').innerHTML='';var v=document.getElementById('msg').value;document.getElementById('msgWarn').textContent=v.length>=5000?'Texto cortado em 5.000 letras — analise também o final da mensagem, separado.':'Não cole senha nem código. ('+v.length+'/5000)'}
-window.addEventListener('pagehide',function(){var m=document.getElementById('msg');if(m)m.value='';var a=document.getElementById('analise');if(a)a.innerHTML=''});
-function toggleFont(){var on=document.body.classList.toggle('bigfont');document.getElementById('fontBtn').setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('ligaAntesLetraMaior',on?'1':'0')}catch(e){}}
-try{if(localStorage.getItem('ligaAntesLetraMaior')==='1'){document.body.classList.add('bigfont');document.getElementById('fontBtn').setAttribute('aria-pressed','true')}}catch(e){}
+function limparColado(){var m=document.getElementById('msg');if(m)m.value='';var a=document.getElementById('analise');if(a)a.innerHTML='';window._lastTxt=null}
+window.addEventListener('pagehide',limparColado);
+document.addEventListener('visibilitychange',function(){if(document.hidden)limparColado()});
+var fontNivel=0;
+function aplicarFonte(n){fontNivel=n;document.body.classList.toggle('bigfont',n===1);document.body.classList.toggle('bigfont2',n===2);
+ var b=document.getElementById('fontBtn');b.textContent=n===0?'A+ Letra maior':(n===1?'A++ Letra ainda maior':'A Letra normal');
+ b.setAttribute('aria-pressed',n>0?'true':'false');b.setAttribute('aria-label','Tamanho da letra: '+(n===0?'normal':(n===1?'maior':'ainda maior'))+'. Toque para mudar.');
+ try{localStorage.setItem('ligaAntesLetraMaior',String(n))}catch(e){}}
+function toggleFont(){aplicarFonte((fontNivel+1)%3)}
+try{var fn=parseInt(localStorage.getItem('ligaAntesLetraMaior')||'0',10);if(fn===1||fn===2)aplicarFonte(fn)}catch(e){}
 /* ===== Detector: regras duras, sem verde ===== */
 function norm(t){t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u200b-\u200f\ufeff]/g,'');
  var homo={'а':'a','е':'e','і':'i','о':'o','р':'p','с':'c','х':'x','у':'y','ѕ':'s','һ':'h','ј':'j','α':'a','ο':'o','ρ':'p','χ':'x','ν':'v','τ':'t'};
@@ -202,7 +221,14 @@ var CRIT=[
 [/ta comigo|esta comigo|sem envolver a policia|arruma \d+ mil/,'Sequestro de familiar — ligue 190'],
 [/foto da frente e do verso|frente e verso/,'Pede foto do cartão'],
 [/numero que acabou de chegar|torpedo que|palavra que voce usa pra entrar|quatro numeros do cartao/,'Pede código ou segredo disfarçado'],
-[/enxergar sua tela|aponta pro quadradinho/,'Pede ver a tela ou aprovar QR']];
+[/enxergar sua tela|aponta pro quadradinho/,'Pede ver a tela ou aprovar QR'],
+[/(autoriza|autorize|aprove|aprova|confirme|confirma)[^.]{0,50}(aplicativo|app do banco|no banco|operacao|solicitacao|pedido que chegou|compra que)/,'Manda autorizar operação no aplicativo do banco — nunca autorize o que você não fez'],
+[/(empresta|deixa eu usar|usa|usar) (sua|seu|a) (conta|cartao|nome)[^.]{0,60}(receber|repassa|salario|movimento|favor|extra|te (dou|pago))|recebe[^.]{0,40}(na sua conta|esse dinheiro)[^.]{0,40}(repassa|saque|saca)|abrir uma conta[^.]{0,40}(seu nome|eu movimento)/,'Pede emprestar conta, cartão ou nome para receber/repassar dinheiro — isso é crime (laranja)'],
+[/(comprovante|print)[\s\S]{0,70}(entrega|libera|solta|retira|manda o produto|pode entregar)|paguei adiantado[\s\S]{0,60}(print|comprovante|manda|entrega)|(transferi|depositei|paguei)[\s\S]{0,60}(comprovante|print)[\s\S]{0,40}(libera|entrega|solta|retira)/,'Mostra comprovante pedindo entregar — só entregue com o dinheiro na sua conta'],
+[/(sequencia|combinacao) (de numeros|que voce usa)|numeros do verso|leia em voz alta|repete em voz alta|o que chegou por (mensagem|sms|torpedo)/,'Pede código ou segredo com outras palavras'],
+[/(mova|transfira|passe) (tudo|seu saldo|o saldo|o dinheiro)[^.]{0,40}(conta que|conta indicada|outra conta)/,'Manda mover o saldo para conta indicada por estranho'],
+[/nao procura (a )?(policia|familia)|sem (procurar|chamar) (a )?(policia|familia)/,'Manda não procurar polícia nem família'],
+[/(cair|caia|entra|entrar) (um )?valor na sua conta|entrega em especie|fica com (cem|duzentos|\d+)[^.]{0,30}(incomodo|favor)/,'Pede receber na sua conta e entregar/repassar — isso é crime (laranja)']];
 var SINAIS=[
 [/\b(pix|transfer\w*|deposit\w*|boleto|pag\w*|adianta\w*|emprest\w*|chave)\b/,'Pede dinheiro ou pagamento',2],
 [/r\$\s*\d|\b\d{3,}\s*(reais|mil)\b/,'Fala em valor em dinheiro',1],
@@ -235,7 +261,12 @@ var SINAIS=[
 [/(adianta|cobre|quebra esse galho|me socorre|acerta|resolve) (esse |o |a )?\d|quebra esse galho/,'Pede dinheiro com urgência',2],
 [/chip parou|fala comigo por aqui|usando o do amigo|contato daqui pra frente/,'Diz que mudou de contato ou chip',2],
 [/nao comenta com ninguem|fica so entre a gente|entre nos dois/,'Pede segredo',2],
-[/indenizacao|reembolso|taxa do cartorio/,'Promete indenização ou reembolso com taxa',2]];
+[/indenizacao|reembolso|taxa do cartorio/,'Promete indenização ou reembolso com taxa',2],
+[/(pelo|no|nesse|neste) link|endereco (abaixo|que segue|que mando|que vou passar)|site que vou passar|clique aqui|toque aqui/,'Manda agir por link ou endereço enviado na mensagem',2],
+[/(nome vai para protesto|protesto|cpf[^.]{0,20}bloqueado|pendencia no seu nome|encomenda[^.]{0,20}retida|retida na fiscalizacao|beneficio[^.]{0,20}suspenso|recadastramento)/,'Ameaça protesto, bloqueio ou retenção para forçar pagamento',2],
+[/(aparelho|celular|telefone)[^.]{0,20}(deu pau|quebrou|estragou|pifou)|falando do aparelho de|usando o (celular|aparelho) de/,'Diz que o aparelho quebrou e fala de outro',2],
+[/(solta|libera|adianta|cobre|separa) (seiscentos|quinhentos|mil|duzentos|trezentos|quatrocentos|setecentos|oitocentos|novecentos|\d+)/,'Pede soltar valor para terceiro',2],
+[/(empresta|emprestar) (seu|o) (cartao|conta)/,'Pede emprestar cartão ou conta — nunca empreste',2]];
 
 // Camada semântica por intenção (paráfrase): não procura a frase exata, procura
 // QUEM pede + O QUÊ + contexto (pressa, segredo, identidade nova, autoridade).
@@ -249,6 +280,7 @@ function intencaoGolpe(t){
  var credencial=/(senha|codigo|cod\.|digitos|token|palavra de acesso|numero secreto|sequencia que|numeros do (seu )?cartao|leia em voz alta|o que apareceu na tela|numeros que (chegaram|vieram)|o que chegou (ai|no celular|por sms|no torpedo))/;
  var pedirCred=/(fala|diz|passa|informa|confirma|revela|dita|repete|manda|envia|qual e|me da|leia|digite|digita)/;
  var pressa=/(urgente|agora|hoje|imediat|rapido|antes que|ultima chance|expira|vence|nao demora|correndo)/;
+ var pressaForte=/(urgente|agora|imediat|antes que|ultima chance|expira|nao demora|correndo|rapidinho|na hora)/;
  var segredo=/(segredo|nao conta|nao fala|nao liga|nao comenta|so entre|entre nos|sem avisar|sem envolver|nada de policia|nao chama)/;
  var identidade=/(troquei|mudei|outro numero|numero novo|novo numero|outro aparelho|outro celular|chip|perdi|quebrei|molhou|caiu na agua|esse contato|fala comigo por aqui)/;
  var autoridade=/(banco|inss|receita|correios|advogado|caixa|defensoria|cartorio|policia|gov|beneficio|processo|alvara)/;
@@ -258,12 +290,12 @@ function intencaoGolpe(t){
  var remoto=/(instala|baixa|compartilha (sua |a )?tela|espelha|enxergar sua tela|ver sua tela|aponta.*(quadrad|desenho|camera)|escaneia|qr)/;
  var familia=/(mae|pai|filho|filha|neto|neta|vo|vovo)/;
  var s={valor:pedir.test(t)&&valor.test(t),cred:pedirCred.test(t)&&credencial.test(t),
-  pressa:pressa.test(t),segredo:segredo.test(t),identidade:identidade.test(t),
+  pressa:pressa.test(t),pressaForte:pressaForte.test(t),segredo:segredo.test(t),identidade:identidade.test(t),
   autoridade:autoridade.test(t),ameaca:ameaca.test(t),premio:premio.test(t),
   link:link.test(t),remoto:remoto.test(t),familia:familia.test(t)};
  var sinais=[],score=0,combo=false,crit=false;
  if(s.cred){crit=true;sinais.push('Pede senha ou código, mesmo com outras palavras')}
- if(s.valor&&(s.pressa||s.segredo||s.identidade||s.autoridade)){combo=true;sinais.push('Pedido de dinheiro com pressa, segredo ou identidade nova')}
+ if(s.valor&&(s.pressaForte||s.segredo||s.identidade||s.autoridade)){combo=true;sinais.push('Pedido de dinheiro com pressa, segredo ou identidade nova')}
  if(s.link&&(s.autoridade||s.ameaca||s.premio||/contesta|regulariz|atualiz|confirm|valid|devolu/.test(t))){combo=true;sinais.push('Link ligado a banco, benefício, prêmio ou contestação')}
  if(s.remoto&&/(suporte|tela|quadrad|desenho|autoriz|aprova|pagar|pix|banco)/.test(t)){combo=true;sinais.push('Pede instalar, mostrar a tela ou aprovar pelo celular')}
  if(s.valor)score+=2; if(s.pressa)score+=1; if(s.segredo)score+=2;
@@ -275,17 +307,20 @@ function analisarTexto(txt){
  var educativo=/nunca (compartilh|passe|informe|pede)|cuidado[:! ]|alerta de golpe|banco (nunca|nao) pede|nao (passe|compartilhe|informe) (a |sua |esse |este )?(senha|codigo)|codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t);
  CRIT.forEach(function(c){if(c[0].test(t))crit.push(c[1])});
  SINAIS.forEach(function(s){if(s[0].test(t)){sinais.push(s[1]);score+=s[2]}});
- if(/senha do wifi|codigo da encomenda|loja oficial|reuniao da escola|^(paguei|depositei|mandei|transferi|recebi|guardei) |posto de saude|hospital escola/.test(t)){crit=[]} if(/codigo postal/.test(t)){crit=crit.filter(function(c){return c.indexOf('código')<0})} if(/aplicativo da (escola|igreja)|app da (escola|igreja)/.test(t)&&!/suporte|remoto|senha|codigo|pix/.test(t)){crit=crit.filter(function(c){return c.indexOf('instalar')<0})} var pedido=/transfir|manda|paga|deposita|chave|pix|valor|r\$|\d{3,}|informe|confirme|revela|dita|le pra|escaneia|autoriza|envia|passa|fala|conta|repete|mostra|qual e|entre em|entra em|acesse|clique|\.info|\.xyz|\.vip|\.store|\.fun|\.cc|\.su|\.app|\.io|\.me|\.link|\.com|\.net|\.org/.test(t.replace(/codigo de (acesso|verificacao) e \d+/g,'').replace(/nao informe a ninguem/g,'').replace(/nunca pague boleto[^.]*/g,'')); if(/nunca pague boleto/.test(t)&&!/chave|pix|link|http/.test(t)){crit=[];sinais=[];score=0} var otp=/codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t)&&/nao informe|nunca/.test(t)&&!pedido; if(otp){crit=[];sinais=[];score=0} else if(educativo&&!/https?:\/\/|www\.|pix|chave|boleto|manda|paga|deposit|transfir|valor|r\$|informe|confirme|me (passa|fala|diz)|digite|envie|revela|dita|le pra|escaneia|autoriza|quero|preciso|fala|qual e|entre|entra|acesse|\.info|\.xyz|\.vip|\.store|\.app|\.com/.test(t)){crit=[];sinais=[];score=0}
+ if(/senha do wifi|codigo da encomenda|loja oficial|reuniao da escola|posto de saude|hospital escola/.test(t)||(/^(paguei|depositei|mandei|transferi|recebi|guardei) /.test(t)&&!/(entrega|libera|solta|retira|print|comprovante|manda o produto)/.test(t))){crit=[]} if(/codigo postal/.test(t)){crit=crit.filter(function(c){return c.indexOf('código')<0})} if(/aplicativo da (escola|igreja)|app da (escola|igreja)/.test(t)&&!/suporte|remoto|senha|codigo|pix/.test(t)){crit=crit.filter(function(c){return c.indexOf('instalar')<0})} var pedido=/transfir|manda|paga|deposita|chave|pix|valor|r\$|\d{3,}|informe|confirme|revela|dita|le pra|escaneia|autoriza|envia|passa|fala|conta|repete|mostra|qual e|entre em|entra em|acesse|clique|\.info|\.xyz|\.vip|\.store|\.fun|\.cc|\.su|\.app|\.io|\.me|\.link|\.com|\.net|\.org/.test(t.replace(/codigo de (acesso|verificacao) e \d+/g,'').replace(/nao informe a ninguem/g,'').replace(/nunca pague boleto[^.]*/g,'')); if(/nunca pague boleto/.test(t)&&!/chave|pix|link|http/.test(t)){crit=[];sinais=[];score=0} var otp=/codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t)&&/nao informe|nunca/.test(t)&&!pedido; if(otp){crit=[];sinais=[];score=0} else if(educativo&&!/https?:\/\/|www\.|pix|chave|boleto|manda|paga|deposit|transfir|valor|r\$|informe|confirme|me (passa|fala|diz)|digite|envie|revela|dita|le pra|escaneia|autoriza|quero|preciso|fala|qual e|entre|entra|acesse|\.info|\.xyz|\.vip|\.store|\.app|\.com/.test(t)){crit=[];sinais=[];score=0}
  var novoNumero=/troquei (de )?numero|mudei de|outro numero|numero novo|novo numero|perdi (meu|o)|quebrei/.test(t);
  var dinheiro=/pix|manda|deposit|pag|boleto|chave|r\$|dinheiro|emprest|transfer|valor|passa|envia|envie/.test(t);
  var autoridade=/banco|advogado|correios|inss|receita|gov|caixa|defensoria/.test(t);
  var link=/https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}(\.[a-z]{2,})?\b/.test(t);
  if(/manda\w*[^.]{0,30}(pix|chave|dinheiro|valor|\d)/.test(t)&&sinais.indexOf('Pede dinheiro ou pagamento')<0){sinais.push('Pede mandar dinheiro');score+=2}
- var eduPuro=/nunca pague boleto|nunca compartilhe|banco nunca pede/.test(t)&&!/chave|pix|http|link|transfir|deposita|senha|qual e|fala|conta|mostra|entre|acesse|\.[a-z]{2,}/.test(t.replace(/nunca pague boleto[^.]*/g,'').replace(/banco nunca pede senha/g,'')); var notif=/compra aprovada|compra no cartao|pagamento recebido|pix recebido/.test(t)&&!/link|clique|senha|codigo|confirme|atualize/.test(t); var combo=!notif&&!eduPuro&&((novoNumero&&dinheiro)||(autoridade&&(link||dinheiro))||(/premio|ganhou|credito|emprestimo/.test(t)&&(dinheiro||link))||(/mae|pai|filha|filho|hospital/.test(t)&&/conta do|chave de|amigo|mecanico|vizinha/.test(t)&&dinheiro)||(/alvara|custas|guia de liberacao|recolha/.test(t))||(/honorarios/.test(t)&&dinheiro&&(/urgente|agora|hoje|chave|link|http/.test(t)))||(/frete|emprego|vaga/.test(t)&&/cnh|documento|kit|recarga|sozinho/.test(t))||(/credito|emprestimo/.test(t)&&/garantia|prestamista|caucao|taxa/.test(t))||(/investimento|dobra|lucro garantido|retorno garantido/.test(t)&&dinheiro)||(/(mae|pai|filho|filha)/.test(t)&&/(passa|envia|manda) \d/.test(t))||(/perdi|perdeu|quebrei|hospital|carro/.test(t)&&/conta d|chave d|vizinha|amigo|mecanico/.test(t)&&/manda|deposit|transfir|\d{3,}/.test(t)));
+ var eduPuro=/nunca pague boleto|nunca compartilhe|banco nunca pede/.test(t)&&!/chave|pix|http|link|transfir|deposita|senha|qual e|fala|conta|mostra|entre|acesse|\.[a-z]{2,}/.test(t.replace(/nunca pague boleto[^.]*/g,'').replace(/banco nunca pede senha/g,'')); var notif=/compra aprovada|compra no cartao|pagamento recebido|pix recebido/.test(t)&&!/link|clique|senha|codigo|confirme|atualize/.test(t); var combo=!notif&&!eduPuro&&((novoNumero&&dinheiro)||(autoridade&&(link||dinheiro))||(/premio|ganhou|credito|emprestimo/.test(t)&&(dinheiro||link))||(/mae|pai|filha|filho|hospital/.test(t)&&/conta do|chave de|amigo|mecanico|vizinha/.test(t)&&dinheiro)||(/alvara|custas|guia de liberacao|recolha/.test(t))||(/honorarios/.test(t)&&dinheiro&&(/urgente|agora|hoje|chave|link|http/.test(t)))||(/frete|emprego|vaga/.test(t)&&/cnh|documento|kit|recarga|sozinho/.test(t))||(/credito|emprestimo/.test(t)&&/garantia|prestamista|caucao|taxa/.test(t))||(/investimento|dobra|lucro garantido|retorno garantido/.test(t)&&dinheiro)||(/(mae|pai|filho|filha)/.test(t)&&/(passa|envia|manda) \d/.test(t))||(/perdi|perdeu|quebrei|hospital|carro/.test(t)&&/conta d|chave d|vizinha|amigo|mecanico/.test(t)&&/manda|deposit|transfir|\d{3,}/.test(t))||(/(receita|inss|correios|banco|cartorio|fiscalizacao|beneficio|cpf|protesto|multa)/.test(t)&&/(regularize|quite|atualize|valide|confirme|pague)/.test(t)&&/(link|endereco|site que|abaixo|que segue)/.test(t))||(/(deu pau|quebrou|pifou|outro aparelho|aparelho de um|celular quebrou)/.test(t)&&/(conta do|chave|vizinho|mecanico|guincho|motorista|oficina)/.test(t)&&dinheiro)||(/(autoriza|aprove|confirme)/.test(t)&&/(aplicativo|banco|operacao|solicitacao)/.test(t))||(/(pix errado|paguei a mais|devolve a diferenca|devolva a diferenca)/.test(t)&&dinheiro)||(/(investindo|investimento|plataforma)/.test(t)&&/(garantido|dobra|retorno|saca)/.test(t)&&dinheiro)||(/(juiz|alvara|causa foi ganha|processo)/.test(t)&&/(recolher|despesas|custas|taxa|honorarios)/.test(t))||(/(conta|cartao|beneficio)/.test(t)&&/(risco de encerramento|encerramento|bloqueio|suspens)/.test(t)&&/(valide|confirme|atualize|regularize)/.test(t))||(/(anexo|arquivo)/.test(t)&&/(dados bancarios|preenche|preencha)/.test(t))||(/transferir entre (suas|as) contas/.test(t)));
  if((notif||eduPuro)&&!crit.length&&!/transfir|de volta|chave|manda|paga|deposita/.test(t)){sinais=[];score=0}
+ var pedidoDirigido=/(me (fala|diz|passa|informa|informe|repete)|qual e a sua|revela|dita|\bautoriza\b|\bautorize\b|aprove|transfir|deposita|entre em|entra em|acesse|clique|escaneia|manda (o|a|\d)|paga \d|chave pix)/.test(t);
+ var avisoEducativo=/(nunca (informe|compartilhe|passe|autorize|pague)|banco (nunca|nao) pede|nao (informe|compartilhe|passe) (este|esse|o|a|sua|seu)? ?(codigo|senha)|alerta de golpe|cuidado com golpe)/.test(t)&&!pedidoDirigido;
+ if(avisoEducativo){crit=[];sinais=[];score=0;combo=false}
  var sem=intencaoGolpe(t);
  var avisoPuro=/nunca (compartilh|passe|informe|pague)|banco (nunca|nao) pede|alerta de golpe|loja oficial|reuniao da escola|^(paguei|depositei|mandei|transferi|recebi|guardei) |aplicativo da (escola|igreja)/.test(t)&&!/(me (fala|diz|passa|informa)|qual e a sua|revela|transfir|deposita|entre em|entra em|acesse|clique)/.test(t);
- if(!avisoPuro){if(sem.crit&&crit.indexOf(sem.sinais[0])<0)crit.push(sem.sinais[0]);sem.sinais.forEach(function(x){if(sinais.indexOf(x)<0)sinais.push(x)});score=Math.max(score,sem.score);combo=combo||sem.combo}
+ if(avisoEducativo){sem={sinais:[],score:0,combo:false,crit:false}} if(!avisoPuro){if(sem.crit&&crit.indexOf(sem.sinais[0])<0)crit.push(sem.sinais[0]);sem.sinais.forEach(function(x){if(sinais.indexOf(x)<0)sinais.push(x)});score=Math.max(score,sem.score);combo=combo||sem.combo}
  crit=crit.filter(function(x,i){return crit.indexOf(x)===i});sinais=sinais.filter(function(x,i){return sinais.indexOf(x)===i&&crit.indexOf(x)<0});if((crit.length||combo)&&!sinais.length&&!crit.length)sinais.push('Combinação de sinais de golpe');return {crit:crit,sinais:sinais,score:score,combo:combo}}
 function vereditoHTML(nivel,titulo,lista){
  var cls=nivel==='r'?'r':(nivel==='y'?'y':'n');
@@ -294,11 +329,11 @@ function vereditoHTML(nivel,titulo,lista){
  +'<p><b>Antes de pagar, clicar ou ir a encontro:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número nem o link da mensagem.</p>'
  +'<p><a class="big blue" href="tel:"><span class="ico" aria-hidden="true">📞</span><span>Ligar para alguém da família<small>Abre o discador do celular</small></span></a></p>'}
 function analisarMsg(){var txt=document.getElementById('msg').value.trim();var box=document.getElementById('analise');
- if(!txt){box.innerHTML='<div class="card"><b>Cole a mensagem primeiro</b> — ou responda as 7 perguntas acima.</div>';return}
+ if(!txt){box.innerHTML='<div class="card"><b>Cole a mensagem primeiro</b> — ou responda as 10 perguntas acima.</div>';return}
  var r=analisarTexto(txt);if(window._lastTxt!==txt){window._lastTxt=txt;contarVerificacao()}
  if(r.crit.length||r.combo||r.score>=5){box.innerHTML=vereditoHTML('r','🔴 PARE. Não pague. Sinais fortes de golpe.',r.crit.concat(r.sinais))}
  else if(r.score>=2){box.innerHTML=vereditoHTML('y','🟡 CUIDADO. Tem sinal de golpe. Não pague sem ligar antes.',r.sinais)}
- else{box.innerHTML=vereditoHTML('n','⚪ Nenhum sinal conhecido no texto. Isso NÃO garante que é seguro.',[])+'<p><b>Continue:</b> responda as 7 perguntas — elas pegam o que o texto não mostra.</p><button class="big red" onclick="startQ()"><span class="ico" aria-hidden="true">❓</span><span>Responder as 7 perguntas agora</span></button>'}
+ else{box.innerHTML=vereditoHTML('n','⚪ Nenhum sinal conhecido no texto. Isso NÃO garante que é seguro.',[])+'<p><b>Continue:</b> responda as 10 perguntas — elas pegam o que o texto não mostra.</p><button class="big red" onclick="startQ()"><span class="ico" aria-hidden="true">❓</span><span>Responder as 10 perguntas agora</span></button>'}
  var vv=box.querySelector('.sem');if(vv){vv.setAttribute('tabindex','-1');vv.focus({preventScroll:true})}box.scrollIntoView({block:'nearest'})}
 function startQ(){qi=0;ans=[];window._qCounted=false;showQ()}
 function showQ(){var b=document.getElementById('qbox');
@@ -310,7 +345,7 @@ function showQ(){var b=document.getElementById('qbox');
   else b.innerHTML=vereditoHTML('n','⚪ Nenhum sinal nas respostas. Isso NÃO garante que é seguro.',[]);
   b.innerHTML+='<div class="row"><button class="dark" onclick="startQ()">Refazer</button><button class="light" onclick="go(\'family\')">Avisar família</button></div>';
   var v=b.querySelector('.sem');if(v){v.setAttribute('tabindex','-1');v.focus({preventScroll:true})}return}
- b.innerHTML='<p class="meta">Pergunta '+(qi+1)+' de 7</p><p class="q" tabindex="-1" id="qText">'+esc(QUESTIONS[qi].t)+'</p>'
+ b.innerHTML='<p class="meta">Pergunta '+(qi+1)+' de '+QUESTIONS.length+'</p><p class="q" tabindex="-1" id="qText">'+esc(QUESTIONS[qi].t)+'</p>'
  +'<div class="yn"><button class="red" onclick="answer(\'sim\')">SIM</button><button class="dark" onclick="answer(\'nao\')">NÃO</button>'
  +'<button class="light unsure" onclick="answer(\'naosei\')">NÃO SEI</button></div>'
  +(qi>0?'<button class="light" style="margin-top:14px" onclick="qi--;ans.pop();showQ()">← Voltar pergunta</button>':'');
@@ -324,7 +359,18 @@ function fallbackCopy(text,done,fail){var ta=document.createElement('textarea');
 function shareFam(){if(navigator.share){navigator.share({title:'Liga Antes',text:FAM}).then(function(){famMsg('✓ Pronto!')}).catch(function(e){if(e&&e.name==='AbortError'){famMsg('Compartilhar cancelado. Use o botão verde do WhatsApp ou Copiar texto.')}else{copyFam(null)}})}else{copyFam(null)}}
 var speaking=false;
 function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;var b=document.getElementById('voiceBtn');b.textContent='🔊 Ouvir esta tela';b.setAttribute('aria-pressed','false');document.getElementById('stopVoice').style.display='none'}
-function toggleVoice(){if(speaking){stopVoice();return}
+function ouvirTexto(txt){if(speaking){stopVoice();return}
+ if(!window.speechSynthesis){document.getElementById('voiceBtn').textContent='Voz não disponível neste aparelho';return}
+ var partes=String(txt).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2190-\u21FF]/gu,'').split(/\.\s+/).filter(Boolean);speaking=true;
+ document.getElementById('voiceBtn').textContent='⏹ Parar de ouvir';document.getElementById('voiceBtn').setAttribute('aria-pressed','true');
+ document.getElementById('stopVoice').style.display='block';
+ partes.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=.92;
+  try{var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('pt')===0&&v.localService});if(vs.length)u.voice=vs[0]}catch(e){}
+  if(i===partes.length-1){u.onend=stopVoice;u.onerror=stopVoice}speechSynthesis.speak(u)})}
+function ouvirSecao(id){var el=document.getElementById(id);if(el)ouvirTexto(el.innerText)}
+function ouvirCartao(btn){var c=btn.closest('.card');if(c)ouvirTexto(c.innerText.replace(/Ouvir este item/g,''))}
+function toggleVoice(){ouvirSecao(cur);return;
+ if(speaking){stopVoice();return}
  if(!window.speechSynthesis){document.getElementById('voiceBtn').textContent='Voz não disponível neste aparelho';return}
  var txt=document.getElementById(cur).innerText.replace(/[🛑💚🚨⚠️📚❓💬📞🔴🟡⚪→←]/g,'');
  var partes=txt.split(/\.\s+/).filter(Boolean);speaking=true;
@@ -349,6 +395,10 @@ var TRAIN=[
 ["Pix recebido de R$ 200, obrigado filho.",0,"Dinheiro que caiu, sem pedido: confira no aplicativo do banco."]];
 function renderTrain(){var el=document.getElementById('trainBox');var ordem=TRAIN.map(function(_,i){return i}).sort(function(){return Math.random()-.5});el.innerHTML=ordem.map(function(i,pos){var x=TRAIN[i];return '<div class="card"><h3>Mensagem '+(i+1)+' de 12</h3><p>“'+esc(x[0])+'”</p><div class="row"><button class="dark" onclick="trainAns('+i+',1,this)">É golpe / parar</button><button class="light" onclick="trainAns('+i+',0,this)">Parece normal</button></div><p id="trainFb'+i+'" role="status" aria-live="polite"></p></div>'}).join('')}
 function trainAns(i,v,btn){var x=TRAIN[i];var ok=v===x[1];document.getElementById('trainFb'+i).innerHTML='<b>'+(ok?'Isso mesmo.':'Cuidado — reveja.')+'</b> '+esc(x[2])}
+document.querySelectorAll('.screen').forEach(function(sec){var h=sec.querySelector('h2');if(!h)return;
+ var b=document.createElement('button');b.className='voice';b.textContent='🔊 Ouvir esta seção';
+ b.setAttribute('aria-label','Ouvir a seção '+(h.textContent||''));
+ b.onclick=function(){ouvirSecao(sec.id)};h.insertAdjacentElement('afterend',b)});
 renderTrain();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 if(location.hash){var id0=location.hash.replace('#','');if(document.getElementById(id0))go(id0)}
