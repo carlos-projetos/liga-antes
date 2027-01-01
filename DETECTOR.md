@@ -1,0 +1,37 @@
+# Liga Antes — detector: desenho, limites e aceite
+
+## Objetivo e não-objetivo
+
+Ajudar a enxergar sinais de golpe numa mensagem colada, rodando só no aparelho. **Não garante que mensagem é segura.** Golpe por áudio, foto, QR em imagem, remetente falso ou texto bem escrito pode escapar. A decisão segura continua: parar e ligar pelo número já conhecido, confirmando com a família.
+
+## Defeito bloqueante encontrado em 01/01/2027
+
+O detector atual (10 regras de palavras) devolve verde/zero sinais em golpes reais: número novo/mudei de celular, código que chegou por SMS, QR Code, link sem http, valor em reais, benefício/cartão, “não desliga”, instalar app de suporte, compartilhar tela. Sinal crítico sozinho (senha/código) fica só amarelo. Nota do especialista de código: 4,0/10. **Não apresentar como barreira pronta até corrigir e retestar.**
+
+## Desenho exigido para corrigir
+
+1. Eliminar verde da análise e do questionário todo-NÃO. Sem sinal = resultado neutro.
+2. Regras duras: pedir senha/código/token, QR/copia-e-cola para pagar/autorizar, compartilhar tela, instalar suporte/.apk = alerta alto mesmo sozinho.
+3. Combos de alto risco: número novo + dinheiro/segredo; link nu + banco/Correios/gov ou desbloquear/confirmar dados; prêmio/valor a receber + taxa/link/dados.
+4. Peso por sinal: palavra fraca (hoje, prazo) não soma até vermelho sozinha.
+5. Somar análise do texto + 7 perguntas num resultado final único; não parar em semáforo intermediário.
+6. Normalização antes das regras: minúsculas, sem acento, sem caracteres invisíveis, desfazer “p1x”, letras espaçadas/repetidas.
+7. Cobertura: número novo, código/SMS, QR, domínio nu, R$/reais/chave, não ligue/não desligue, benefício/encomenda, dados do cartão/documento/selfie.
+8. Guarda de negação: alerta legítimo “nunca compartilhe sua senha” não pontua como pedido de senha.
+9. Perguntas com “Não sei”; não sei gera cautela, nunca tranquilidade.
+
+## Corpus e aceite
+
+Arquivo versionado com pelo menos 180 casos: golpes clássicos e com evasão, legítimas difíceis, bordas e negações. Cada caso: texto anonimizado, rótulo, categoria, resultado mínimo esperado e origem. Aceite: zero neutro/verde em golpe crítico; pelo menos 95% dos golpes em amarelo/vermelho; legítima em vermelho zero ou no máximo 5% conforme corpus final aprovado pelo auditor. Todo defeito novo vira caso antes da correção.
+
+## Privacidade verificável
+
+Sem fetch/XHR/analytics/cookie de terceiro no arquivo atual. Texto colado só em memória; contador local inteiro em localStorage. Antes de colar, apagar senha, código, CPF, chave Pix e endereço. Teclado e área de transferência do celular podem guardar o que foi colado — a página não controla isso e deve dizer.
+
+## Correção aplicada localmente em 01/01/2027 (não publicada)
+
+Sem verde (neutro cinza), crítico sozinho = vermelho, combos de alto risco, normalização (p1x/c0digo/espaçado), entidades (valor, domínio nu, .apk, QR), guarda de texto educativo, perguntas com NÃO SEI e crítico SIM = vermelho. Corpus adversarial da equipe: 14 golpes testados saíram vermelho/amarelo forte após ajuste de combos, legítimas neutras. Falta corpus versionado de 180 casos e teste com idosos no aparelho para declarar pronto.
+
+## Correção piloto 01/01/2027
+
+Normalização preserva dígitos (valor/0800 disparam), mapa de homóglifos, críticos de sequestro/foto de cartão/arquivo, sinais de link/cadastro/conta bloqueada, supressão de OTP legítimo e amarelo só com score ≥2. Corpus com matriz e falha automática. Limite honesto: corpus fictício de regressão não prova eficácia real; teste com idosos é etapa do piloto publicado.

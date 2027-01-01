@@ -1,122 +1,123 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="description" content="Liga Antes: grátis, sem cadastro. Análise local da mensagem no próprio aparelho, golpes da semana com fonte local primeiro e texto para a família."><link rel="icon" href="data:,"><title>Liga Antes — Antes do Pix, liga pra família</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="description" content="Liga Antes: projeto social gratuito, sem cadastro, sem anúncio e sem venda. Antes do Pix, liga pra família. Piloto em Nova Andradina – MS."><link rel="canonical" href="https://carlos-projetos.github.io/liga-antes/"><meta property="og:url" content="https://carlos-projetos.github.io/liga-antes/"><meta property="og:title" content="Liga Antes — Antes do Pix, liga pra família"><meta property="og:description" content="Projeto social gratuito contra golpes. Sem cadastro. Piloto em Nova Andradina – MS."><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#075c28"><title>Liga Antes — Antes do Pix, liga pra família</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff;color:#111;font-size:20px;line-height:1.45;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-header{text-align:center;padding:10px 0 4px}h1{font-size:52px;margin:0;letter-spacing:-1px}h1 span{color:#0b6e2f}.slogan{font-size:24px;font-weight:700;margin:6px 0}
-.rule{background:#f4f4f4;color:#111;border:2px solid #bbb;border-radius:8px;padding:12px 16px;font-size:20px;font-weight:700;text-align:center;margin:16px 0}
-.hint{font-size:19px;color:#444;margin:18px 0 4px}
-button:active,.btnlink:active{transform:scale(.98)}
-button:focus-visible,a:focus-visible{outline:4px solid #0645ad;outline-offset:2px}
-.btnlink{display:block;text-decoration:none}
-#famText{background:#f4f4f4;border-color:#999;user-select:text;-webkit-user-select:text}
-#famMsg{display:none;background:#e6f4ea;border:2px solid #0b6e2f;border-radius:8px;padding:14px 16px;font-size:21px;font-weight:700;margin:14px 0}
-button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:56px;padding:14px 18px;font-weight:800}
-.big{display:block;width:100%;text-align:left;font-size:28px;padding:24px 20px;margin:14px 0;color:#fff}.big small{display:block;font-size:19px;font-weight:600;margin-top:4px}
-.red{background:#b00020}.yellow{background:#8a5a00}.green{background:#0b6e2f}.dark{background:#222;color:#fff}.light{background:#eee;color:#111;border:2px solid #111}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row button{font-size:21px}
-.screen{display:none}.screen.on{display:block}h2{font-size:36px;line-height:1.15;margin:18px 0 10px}h3{font-size:26px;margin:26px 0 8px}
-.card{border:2px solid #999;border-radius:12px;padding:18px;margin:14px 0;background:#fff}.card h3{margin-top:0}
-.meta{font-weight:700;color:#444}.src{font-size:18px}a{color:#0645ad;font-weight:700;overflow-wrap:anywhere}
-textarea{width:100%;min-height:130px;font:inherit;padding:14px;border:3px solid #111;border-radius:14px}
-.q{font-size:32px;font-weight:800;line-height:1.25;margin:24px 0}.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.yn button{font-size:32px;padding:28px 10px;color:#fff}
-.sem{border-radius:20px;padding:24px;color:#fff;font-size:26px;font-weight:800}.sem.r{background:#b00020}.sem.y{background:#8a5a00}.sem.g{background:#0b6e2f}
-li{margin:10px 0}footer{margin-top:36px;border-top:2px solid #ccc;padding-top:16px;text-align:center;font-size:17px;color:#444}
-.voice{background:#e8f3ff;border:2px solid #0645ad;color:#062a5e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eaf6ee 0,#fff 340px);color:#111;font-size:20px;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+header{text-align:center;padding:14px 0 4px}.logo{font-size:56px;margin:0;letter-spacing:-1.5px;line-height:1}.logo span{color:#0b6e2f}.slogan{font-size:26px;font-weight:800;margin:8px 0}
+.badge{display:inline-block;background:#0b6e2f;color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;font-size:17px}
+.rule{background:#111;color:#fff;border-radius:16px;padding:14px 16px;font-size:20px;font-weight:800;text-align:center;margin:16px 0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hint{font-size:19px;color:#333;margin:18px 0 4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:20px;min-height:56px;padding:14px 18px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+button:active{transform:scale(.98)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:4px solid #0645ad;outline-offset:2px}
+.big{display:flex;gap:16px;align-items:center;width:100%;text-align:left;font-size:28px;padding:22px 20px;margin:14px 0;color:#fff;text-decoration:none;border-radius:22px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.big small{display:block;font-size:19px;font-weight:600;margin-top:4px}.ico{font-size:40px;flex:0 0 auto;background:rgba(255,255,255,.22);border-radius:50%;width:72px;height:72px;display:flex;align-items:center;justify-content:center}
+.red{background:linear-gradient(135deg,#d90429,#8f0018)}.yellow{background:linear-gradient(135deg,#8a5200,#5f3a00)}.green{background:linear-gradient(135deg,#0b7a37,#075c28)}.dark{background:#222;color:#fff}.light{background:#fff;color:#111;border:2px solid #111}.blue{background:linear-gradient(135deg,#1463c3,#083a75)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row button,.row a{font-size:21px}
+.screen{display:none}.screen.on{display:block}h2{font-size:38px;line-height:1.15;margin:18px 0 10px}h2:focus,.q:focus{outline:3px solid #0645ad;outline-offset:3px}h3{font-size:26px;margin:26px 0 8px}
+.card{border:2px solid #b9c9be;border-radius:18px;padding:18px;margin:14px 0;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08)}.card h3{margin-top:0}
+.meta{font-weight:700;color:#444}.src{font-size:19px}a{color:#0645ad;font-weight:700;overflow-wrap:anywhere}.src a{display:inline-block;padding:12px 4px}
+textarea{width:100%;min-height:130px;font:inherit;padding:14px;border:3px solid #111;border-radius:16px;background:#fff}
+.q{font-size:34px;font-weight:800;line-height:1.25;margin:24px 0}.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.yn button{font-size:32px;padding:28px 10px;color:#fff}.yn .unsure{grid-column:1/-1;font-size:24px;padding:18px}
+.sem{border-radius:20px;padding:24px;color:#fff;font-size:27px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.22)}.sem.r{background:#b00020}.sem.y{background:#8a5a00}.sem.n{background:#334155}
+li{margin:10px 0}footer{margin-top:36px;border-top:2px solid #ccc;padding-top:16px;text-align:center;font-size:18px;color:#333}
+.voice{background:#e8f3ff;border:2px solid #0645ad;color:#062a5e}.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 18px;font-weight:800;z-index:99}
-.skip:focus{left:0}
-h2:focus{outline:3px solid #0645ad;outline-offset:3px}
-#analise{margin:14px 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:480px){h1{font-size:44px}.big{font-size:25px}.q{font-size:28px}}
-</style></head><body><a class="skip" href="#home">Pular para o conteúdo</a><div class="wrap">
-<header><h1>Liga <span>Antes</span></h1><p class="slogan">Antes do Pix, liga pra família.</p>
-<button class="voice" id="voiceBtn" aria-pressed="false" onclick="toggleVoice()">🔊 Ouvir esta página</button></header>
-<div class="rule">Grátis. Sem cadastro. Nunca pedimos senha, CPF ou código.</div>
-
-<section id="home" class="screen on">
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 18px;font-weight:800;z-index:99}.skip:focus{left:0}
+#famText{background:#f2f8f3;user-select:text;-webkit-user-select:text;font-size:21px}
+#famMsg{display:none;background:#e6f4ea;border:2px solid #0b6e2f;border-radius:14px;padding:14px 16px;font-size:21px;font-weight:700;margin:14px 0}
+#stopVoice{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:none;background:#b00020;color:#fff;font-size:22px}
+body.bigfont{font-size:24px}body.bigfont .big{font-size:32px}body.bigfont .q{font-size:40px}body.bigfont .sem{font-size:32px}body.bigfont .big small{font-size:22px}body.bigfont h2{font-size:44px}body.bigfont .meta,body.bigfont .src,body.bigfont .hint{font-size:23px}body.bigfont .row button,body.bigfont .row a{font-size:25px}body.bigfont footer{font-size:23px}
+@media(forced-colors:active){.big,.sem,.badge,.rule{forced-color-adjust:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}button:active{transform:none}}
+@media(max-width:560px){.logo{font-size:46px}.big{font-size:25px;padding:18px 16px}.ico{width:58px;height:58px;font-size:32px}.q{font-size:29px}.row{grid-template-columns:1fr}}
+</style></head><body><a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Pular para o conteúdo</a><div class="wrap">
+<header><p class="badge">Projeto social gratuito • Piloto em Nova Andradina – MS</p><h1 class="logo">Liga <span>Antes</span></h1><p class="slogan">Antes do Pix, liga pra família.</p>
+<div class="tools"><button class="voice" id="voiceBtn" aria-pressed="false" onclick="toggleVoice()">🔊 Ouvir esta tela</button><button class="light" id="fontBtn" aria-pressed="false" onclick="toggleFont()">A+ Letra maior</button></div></header>
+<div class="rule">Grátis. Sem cadastro. Sem anúncio. Sem venda.<br>Nunca pedimos senha, CPF ou código.</div>
+<main id="main" tabindex="-1">
+<section id="home" class="screen on" aria-label="Início">
 <p class="hint">Toque em um botão abaixo:</p>
-<button class="big red" aria-label="Recebi isso. É golpe? Responda 7 perguntas simples" onclick="go('check')">🛑 Recebi isso. É golpe?&nbsp;→<small>Responda 7 perguntas simples</small></button>
-<button class="big yellow" aria-label="Golpes da semana, notícias reais com fonte e link" onclick="go('week')">⚠️ Golpes da semana&nbsp;→<small>Notícias reais, com fonte e link</small></button>
-<button class="big green" aria-label="Avisar minha família, texto pronto para o WhatsApp" onclick="go('family')">💚 Avisar minha família&nbsp;→<small>Texto pronto pra mandar no WhatsApp</small></button>
-<div class="row"><button class="dark" onclick="go('fell')">Caí no golpe&nbsp;→</button><button class="light" onclick="go('library')">Biblioteca de golpes&nbsp;→</button></div>
+<button class="big green" onclick="go('family')"><span class="ico" aria-hidden="true">💚</span><span>Combinar a palavra secreta com a família<small>O pacto que para o Pix do golpe</small></span></button>
+<button class="big red" onclick="go('check')"><span class="ico" aria-hidden="true">🛑</span><span>Recebi isso. É golpe?<small>7 perguntas simples, uma por vez</small></span></button>
+<button class="big dark" onclick="go('fell')"><span class="ico" aria-hidden="true">🚨</span><span>Já paguei / caí no golpe<small>Faça agora, sem vergonha</small></span></button>
+<button class="big yellow" onclick="go('week')"><span class="ico" aria-hidden="true">⚠️</span><span>Golpes recentes<small>Casos reais, com fonte e link</small></span></button>
+<button class="big blue" onclick="go('train')"><span class="ico" aria-hidden="true">🎯</span><span>Treinar sem risco<small>8 mensagens fictícias para praticar</small></span></button>
+<button class="big blue" onclick="go('library')"><span class="ico" aria-hidden="true">📚</span><span>Biblioteca de golpes<small>9 golpes comuns</small></span></button>
 </section>
 
-<section id="check" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2 tabindex="-1">Recebi isso. É golpe?</h2><p>Cole a mensagem aqui e toque em <b>Analisar aqui no aparelho</b>. A análise roda <b>só neste celular/computador</b>: o texto não é enviado para nenhum servidor, não fica guardado e some ao apagar ou fechar a página. Não cole senha nem código.</p>
+<section id="check" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Recebi isso. É golpe?</h2>
+<p><b>Foi áudio, foto, ligação ou vídeo?</b> Responda as perguntas — não precisa colar nada.</p>
+<button class="big red" onclick="startQ()"><span class="ico" aria-hidden="true">❓</span><span>Começar as 7 perguntas<small>SIM, NÃO ou NÃO SEI</small></span></button>
+<div id="qbox" aria-live="polite"></div>
+<h3>Um familiar quer conferir o texto?</h3>
+<p>Cole a mensagem e toque em analisar. A análise roda <b>só neste aparelho</b>: nada é enviado, nada fica guardado aqui. Apague senha, código, CPF e chave Pix antes de colar — o teclado do celular pode guardar o que foi colado.</p>
 <label for="msg"><b>Mensagem recebida (opcional)</b></label>
-<textarea id="msg" placeholder="Cole a mensagem aqui"></textarea>
-<div class="row" style="margin:12px 0"><button class="light" onclick="document.getElementById('msg').value='';document.getElementById('analise').innerHTML=''">Apagar mensagem</button><button class="dark" onclick="analisarMsg()">Analisar aqui no aparelho&nbsp;→</button></div>
-<div id="analise" role="status" aria-live="polite"></div>
-<p class="hint">Depois da análise, responda também as 7 perguntas — elas pegam o que o texto sozinho não mostra:</p>
-<button class="big dark" onclick="startQ()">Começar as 7 perguntas&nbsp;→</button>
-<div id="qbox"></div></section>
+<textarea id="msg" maxlength="5000" autocomplete="off" spellcheck="off" autocorrect="off" autocapitalize="off" oninput="msgEdit()" aria-describedby="msgWarn" placeholder="Cole a mensagem aqui"></textarea>
+<p id="msgWarn" class="hint">Não cole senha nem código.</p>
+<div class="row"><button class="light" onclick="clearMsg()">Apagar mensagem</button><button class="dark" onclick="analisarMsg()">Analisar aqui no aparelho →</button></div>
+<div id="analise" role="status" aria-live="polite" style="margin-top:14px"></div></section>
 
-<section id="week" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Golpes da semana</h2><p class="meta">Atualizado em 1º de janeiro de 2027. <b>Fonte local primeiro:</b> Jornal da Nova (Nova Andradina) abre a lista; depois regional/MS e Brasil. Resumo próprio, fonte nomeada, data e link para a matéria em cada item. Sem notícia local nova confirmada, a data do item antigo fica visível — nada é reembalado como novo.</p>
-<h3>📍 Local primeiro — Nova Andradina, depois MS</h3><div id="weekLocal"></div>
+<section id="week" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Golpes recentes</h2><p class="meta" id="weekMeta"> Casos selecionados de fontes seguras e checadas, com resumo próprio, fonte nomeada, data e link para a matéria em cada item. Item antigo mostra a data — nada é reembalado como novo.</p>
+<h3>📍 Nova Andradina e MS</h3><div id="weekLocal"></div>
 <h3>🇧🇷 Brasil</h3><div id="weekBr"></div></section>
 
-<section id="family" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Avisar minha família</h2><p>Mande este texto no grupo da família. Combinem uma palavra secreta para pedidos de dinheiro.</p>
-<p class="hint">Texto para a família:</p>
+<section id="family" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Pacto da família</h2>
+<div class="card"><p><b>1.</b> Combinem a palavra secreta <b>pessoalmente ou por ligação</b> para o número que já tinham salvo.</p><p><b>2.</b> <b>Não escrevam a palavra no grupo</b> nem nesta página. Segredo escrito no canal do golpe não protege.</p><p><b>3.</b> Envie o texto abaixo para a família.</p></div>
+<p class="hint">Texto para a família (o mais fácil é o botão verde do WhatsApp):</p>
 <div class="card" id="famText"></div>
 <div id="famMsg" role="status" aria-live="polite"></div>
-<a id="wa" class="big green btnlink" target="_blank" rel="noopener" href="https://wa.me/">💬 Enviar pelo WhatsApp&nbsp;→<small>Abre o WhatsApp com o texto pronto</small></a>
-<div class="row"><button class="dark" onclick="shareFam(this)">Compartilhar&nbsp;→</button><button class="light" onclick="copyFam(this)">Copiar texto</button></div></section>
+<a id="wa" class="big green" target="_blank" rel="noopener noreferrer" href="https://wa.me/"><span class="ico" aria-hidden="true">💬</span><span>Enviar pelo WhatsApp<small>Abre o WhatsApp com o texto pronto</small></span></a>
+<div class="row"><button class="dark" onclick="shareFam()">Compartilhar →</button><button class="light" onclick="copyFam(this)">Copiar texto</button></div>
+<p><a class="big blue" href="tel:"><span class="ico" aria-hidden="true">📞</span><span>Ligar para alguém da família<small>Abre o discador do celular</small></span></a></p></section>
 
-<section id="fell" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Caí no golpe. Faça agora:</h2><ol>
+<section id="fell" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Já paguei. Faça agora:</h2><ol>
 <li><b>Avise o banco na hora</b> pelo aplicativo que você já usa ou pelo número atrás do cartão. Nunca pelo número da mensagem do golpe.</li>
 <li><b>Foi Pix? Conteste no aplicativo</b> e peça o <b>MED</b> (Mecanismo Especial de Devolução do Banco Central). Quanto antes, maior a chance. Não é garantia de devolução.</li>
 <li><b>Guarde tudo:</b> prints, número, chave Pix, comprovante e horário. Não apague a conversa.</li>
-<li><b>Registre boletim de ocorrência</b> na delegacia ou na <a target="_blank" rel="noopener" href="https://delegaciavirtual.ms.gov.br">Delegacia Virtual de MS</a>.</li>
+<li><b>Registre boletim de ocorrência</b> na delegacia ou na <a target="_blank" rel="noopener noreferrer" href="https://delegaciavirtual.ms.gov.br">Delegacia Virtual de MS (abre em outra aba)</a>.</li>
 <li><b>Avise a família</b> para ninguém mais pagar. Vergonha não ajuda; aviso rápido ajuda.</li></ol>
-<p class="src">Fonte: Polícia Civil de MS e Banco Central (MED). <a target="_blank" rel="noopener" href="https://www.pc.ms.gov.br/policia-civil-alerta-para-golpe-do-falso-advogado-em-mato-grosso-do-sul/">Ler alerta da Polícia Civil de MS</a></p></section>
+<p><a class="big red" href="tel:190"><span class="ico" aria-hidden="true">🚨</span><span>Ligar 190 agora<small>Polícia Militar, emergência</small></span></a></p><p class="src">Fonte: Polícia Civil de MS e Banco Central (MED). <a target="_blank" rel="noopener noreferrer" href="https://www.pc.ms.gov.br/policia-civil-alerta-para-golpe-do-falso-advogado-em-mato-grosso-do-sul/">Ler alerta da Polícia Civil de MS (outra aba)</a></p></section>
 
-<section id="library" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Biblioteca de golpes</h2><p>Os 9 golpes mais usados. Cada um com frase típica, sinal de alerta, o que fazer e fonte.</p><div id="lib"></div></section>
+<section id="train" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Treinar sem risco</h2><p>Mensagens fictícias. Toque no que você faria. Nada aqui é real.</p><div id="trainBox"></div></section>
 
-<section id="about" class="screen"><button class="light" onclick="go('home')">← Voltar</button>
-<h2>Sobre / Quem fez</h2>
+<section id="library" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Biblioteca de golpes</h2><p>9 golpes comuns. Cada um com frase típica, sinal de alerta, o que fazer e fonte.</p><div id="lib"></div></section>
+
+<section id="about" class="screen"><button class="light" onclick="go('home')">← Voltar para o início</button>
+<h2 tabindex="-1">Sobre / Quem fez</h2>
 <p><b>Carlos Eduardo Azevedo Rodrigues</b>, de Nova Andradina – MS.</p>
-<p>Motivação: os golpes cibernéticos aumentaram em Nova Andradina e na região, atingindo principalmente idosos e famílias. As notícias desta página mostram isso com fonte.</p>
+<p><b>Projeto social, sem monetização:</b> o Liga Antes não é vendido, não tem anúncio, não pede Pix de apoio e não busca remuneração. É um legado para ajudar a sociedade a combater esse crime.</p>
+<p><b>Piloto local, desenho escalável:</b> começa em Nova Andradina. O centro — pacto familiar, perguntas, biblioteca e tela de emergência — serve para qualquer cidade; muda só a lista de golpes recentes de cada lugar. Assim pode abrir para a região, para o estado e, quem sabe, para o país, sem perder o piloto local.</p>
 <p><b>Por que criar algo que já existe?</b> Já existe aplicativo comercial de segurança — mas ele protege quem pode pagar, quem tem celular novo e quem sabe usar. O Liga Antes é a parte social: grátis, sem cadastro, letra gigante, voz, feito para a avó, para o pai, para quem recebe a mensagem e precisa decidir em 1 minuto. Comercial protege quem paga. Social protege quem precisa.</p>
-<p><b>Diferencial:</b> não é curso, não é antivírus, não pede dados. É uma ligação antes do Pix: conferir com a família, com palavra combinada, e ver os golpes reais da semana na sua região. O nome não leva cidade de propósito: serve para Nova Andradina e pode replicar para Batayporã, Taquarussu, Ivinhema, Anaurilândia e qualquer cidade — troca só o golpe da semana.</p>
 <p>Este site é educativo. Ele não garante que uma mensagem é segura. Na dúvida, não pague e ligue para a pessoa ou empresa pelo número que você já conhece.</p>
-<h3>Como saber se está funcionando (métrica de efeito)</h3>
-<p><b>Hoje, honestamente: ainda não há medição de efeito publicada.</b> Nenhum número de “golpes evitados” é inventado aqui. A linha de base é zero medição em 01/01/2027 e o plano, sem coletar dado de ninguém, é:</p>
-<ul>
-<li><b>Neste aparelho:</b> contador local de verificações concluídas (fica só no seu celular, ninguém recebe). <span id="contadorLocal"></span></li>
-<li><b>Na família:</b> quantas famílias combinam a palavra secreta depois de receber o texto — contagem manual, por relato, em teste com idosos da cidade.</li>
-<li><b>Na cidade:</b> acompanhar os casos locais noticiados (Jornal da Nova primeiro) mês a mês, sem atribuir queda ou alta ao Liga Antes sem prova.</li>
-<li><b>Meta de processo:</b> atualizar os golpes da semana com fonte local primeiro e republicar; item sem fonte nova não entra.</li>
-</ul>
-<h3>Documento do projeto</h3>
-<p>Objetivo, público, funcionamento, análise local, acessibilidade, fontes, métricas e limites estão escritos no documento do projeto: <a target="_blank" rel="noopener" href="https://github.com/carlos-projetos/liga-antes/blob/main/PROJETO.md">ler o documento do projeto</a>.</p>
-<h3>Acessibilidade</h3>
-<p>Letra grande, botões grandes, voz que lê a página, navegação por teclado com foco visível, resultado anunciado para leitor de tela e respeito a “reduzir movimento” do aparelho. Não há janela de Libras com intérprete humano nesta página — isso não é prometido aqui.</p>
+<p><b>Privacidade:</b> a análise roda só neste aparelho, sem envio para servidor. <span id="contadorLocal"></span> <button class="light" onclick="apagarContador()">Apagar contador deste aparelho</button></p>
+<p><b>Acessibilidade:</b> letra grande e botão de letra maior, botões grandes, voz que lê a tela, foco visível para teclado, resultado anunciado para leitor de tela e respeito a “reduzir movimento”. Não há janela de Libras com intérprete humano nesta página — isso não é prometido aqui.</p>
+<p><b>Piloto publicado:</b> teste com idosos e famílias é depois do piloto no ar, acompanhado. Nota do fiscal externo antes desta rodada: centro 7,7 e geral 7,8 — observação registrada, sem inflar. Para usar sem internet, salve esta página na tela inicial do celular.</p><p>Documento do projeto: <a target="_blank" rel="noopener noreferrer" href="https://github.com/carlos-projetos/liga-antes/blob/main/PROJETO.md">ler o documento do projeto (outra aba)</a>.</p>
 </section>
-
+</main>
 <footer><button class="light" onclick="go('about')">Sobre / Quem fez</button>
-<p>Liga Antes • Antes do Pix, liga pra família • Atualizado em 01/01/2027 • Grátis, sem cadastro, sem coleta de dados</p></footer>
-</div>
+<p><b>Endereço oficial:</b> carlos-projetos.github.io/liga-antes<br>Liga Antes • Antes do Pix, liga pra família • v2027-01-01<br>Projeto social gratuito, sem cadastro, sem anúncio, sem venda</p></footer>
+</div><button id="stopVoice" onclick="stopVoice()">⏹ Parar de ouvir</button>
+<noscript><div class="wrap"><div class="card"><h2>Pacto da família</h2><p>Pediu Pix ou boleto por mensagem? Ninguém paga sem ligar para o número que já tinha salvo e confirmar com a palavra secreta combinada pessoalmente. Pressa, segredo, link, senha ou código: pare, é sinal de golpe.</p><p>Endereço oficial: carlos-projetos.github.io/liga-antes</p></div></div></noscript>
 <script>
-/* ===== ATUALIZAR AQUI: troque os itens e republique (igual Círculo Azul) ===== */
+var CANON="https://carlos-projetos.github.io/liga-antes/";
 var WEEK_LOCAL=[
-{t:"Homem denuncia golpe de empréstimo de R$ 11 mil em Nova Andradina",d:"Nova Andradina – MS • 29/12/2026",s:"Caso local registrado nesta semana, noticiado pelo jornal da cidade. Regra prática: empréstimo de verdade não pede Pix, taxa ou depósito antes de liberar o dinheiro. Pediu pagamento para liberar? Pare, não pague e confirme a empresa pelo telefone e endereço que você já conhece.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhjIYTfpLKF"},
-{t:"Golpe do falso frete atraiu caminhoneiros em MS; cinco casos em 2026",d:"Mato Grosso do Sul • 30/12/2026",s:"Levantamento com a Polícia Civil reúne cinco casos em 2026 (Sidrolândia, Terenos, Ribas do Rio Pardo, Anastácio em 03/12 e Ponta Porã em 17/12): proposta de frete bem paga e urgente pelo WhatsApp atrai o motorista, que é rendido e mantido em cárcere enquanto o caminhão segue para a fronteira. Desconfie de pagamento acima do mercado e urgência, não aceite encontro em local isolado e confirme a empresa pelo telefone fixo e CNPJ antes de sair.",f:"Mídia MS (Midiamax)",u:"https://midiams.com.br/policial/golpe-do-falso-frete-atraiu-caminhoneiros-em-2026-cinco-casos-expoem-roubos-de-caminhoes-em-ms-com-destino-a-bolivia/"},
-{t:"Defensoria de MS alerta: golpistas usam nome da instituição contra vítimas das chuvas",d:"Nova Andradina e MS • 24/12/2026",s:"A Defensoria atende de plantão a região de Nova Andradina, Batayporã, Ivinhema, Anaurilândia e Angélica e alerta que golpistas usam seu nome para pedir dinheiro ou dados. O serviço é gratuito: nunca pede Pix, depósito ou boleto.",f:"Giro67",u:"https://giro67.com.br/defensoria-mantem-plantao-em-12-regioes-de-ms-para-atender-vitimas-das-chuvas/"},
-{t:"Mulher perde mais de R$ 2,5 mil em fraude bancária em Nova Andradina",d:"Nova Andradina – MS • 23/12/2026",s:"Fraude bancária registrada na cidade nesta semana. Banco de verdade não pede Pix, senha ou código por mensagem.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhSdjj3kUyu"},
-{t:"Idosa cai no golpe do falso sorteio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",s:"Jornal local noticiou idosa enganada por falso sorteio. Prêmio que pede Pix, link ou dado pessoal para liberar é golpe.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFLDGEcgy"},
-{t:"Motorista perde R$ 4 mil em golpe do falso prêmio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",s:"No mesmo dia, outro caso de falso prêmio na cidade. Ninguém ganha prêmio sem participar — e prêmio de verdade não cobra taxa.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFF1hEb43"},
-{t:"Da voz clonada aos falsos advogados, golpes deixaram milhões em prejuízo em MS",d:"Mato Grosso do Sul • dezembro/2026",s:"Balanço do ano: mais de 10 mil ocorrências de estelionato em MS em 2026 (Sejusp), voz clonada por inteligência artificial, falso prêmio e falso advogado — incluindo idosa de Nova Andradina que perdeu R$ 68,5 mil em março.",f:"Giro67",u:"https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"}];
+{t:"Homem denuncia golpe de empréstimo de R$ 11 mil em Nova Andradina",d:"Nova Andradina – MS • 29/12/2026",iso:"2026-12-29",s:"Caso local registrado na cidade, noticiado pelo jornal da cidade. Regra prática: empréstimo de verdade não pede Pix, taxa ou depósito antes de liberar o dinheiro. Pediu pagamento para liberar? Pare, não pague e confirme a empresa pelo telefone e endereço que você já conhece.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhjIYTfpLKF"},
+{t:"Golpe do falso frete atraiu caminhoneiros em MS; cinco casos em 2026",d:"Mato Grosso do Sul • 30/12/2026",iso:"2026-12-30",s:"Levantamento com a Polícia Civil reúne cinco casos em 2026 (Sidrolândia, Terenos, Ribas do Rio Pardo, Anastácio em 03/12 e Ponta Porã em 17/12): proposta de frete bem paga e urgente pelo WhatsApp atrai o motorista, que é rendido e mantido em cárcere enquanto o caminhão segue para a fronteira. Desconfie de pagamento acima do mercado e urgência, não aceite encontro em local isolado e confirme a empresa pelo telefone fixo e CNPJ antes de sair.",f:"Mídia MS (Midiamax)",u:"https://midiams.com.br/policial/golpe-do-falso-frete-atraiu-caminhoneiros-em-2026-cinco-casos-expoem-roubos-de-caminhoes-em-ms-com-destino-a-bolivia/"},
+{t:"Defensoria de MS alerta: golpistas usam nome da instituição contra vítimas das chuvas",d:"Nova Andradina e MS • 24/12/2026",iso:"2026-12-24",s:"A Defensoria atende de plantão a região de Nova Andradina, Batayporã, Ivinhema, Anaurilândia e Angélica e alerta que golpistas usam seu nome para pedir dinheiro ou dados. O serviço é gratuito: nunca pede Pix, depósito ou boleto.",f:"Giro67",u:"https://giro67.com.br/defensoria-mantem-plantao-em-12-regioes-de-ms-para-atender-vitimas-das-chuvas/"},
+{t:"Mulher perde mais de R$ 2,5 mil em fraude bancária em Nova Andradina",d:"Nova Andradina – MS • 23/12/2026",iso:"2026-12-23",s:"Fraude bancária registrada na cidade. Banco de verdade não pede Pix, senha ou código por mensagem.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhSdjj3kUyu"},
+{t:"Idosa cai no golpe do falso sorteio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",iso:"2026-12-18",s:"Jornal local noticiou idosa enganada por falso sorteio. Prêmio que pede Pix, link ou dado pessoal para liberar é golpe.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFLDGEcgy"},
+{t:"Motorista perde R$ 4 mil em golpe do falso prêmio em Nova Andradina",d:"Nova Andradina – MS • 18/12/2026",iso:"2026-12-18",s:"No mesmo dia, outro caso de falso prêmio na cidade. Ninguém ganha prêmio sem participar — e prêmio de verdade não cobra taxa.",f:"Jornal da Nova (via Threads)",u:"https://www.threads.com/@jornaldanova/post/DhGFF1hEb43"},
+{t:"Da voz clonada aos falsos advogados, golpes deixaram milhões em prejuízo em MS",d:"Mato Grosso do Sul • dezembro/2026",iso:"2026-12-15",s:"Balanço do ano: mais de 10 mil ocorrências de estelionato em MS em 2026 (Sejusp), voz clonada por inteligência artificial, falso prêmio e falso advogado — incluindo idosa de Nova Andradina que perdeu R$ 68,5 mil em março.",f:"Giro67",u:"https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"}];
 var WEEK_BR=[
-{t:"Mulher perde R$ 7.391 no golpe da falsa advogada em Grandes Rios",d:"Grandes Rios – PR • 29/12/2026",s:"Golpistas se passaram pela advogada da vítima e pela sócia dela, pediram transferência entre contas da própria vítima e depois fizeram dois Pix, de R$ 500 e R$ 6.891. Advogado de verdade não pede para mexer em conta por telefone: desligue e ligue no número que você já conhece.",f:"Blog do Berimbau",u:"https://blogdoberimbau.com/grandes-rios-mulher-perde-mais-de-r-7-mil-no-golpe-do-falso-advogado/"},
-{t:"Falso 'Pix MEI' promete até R$ 5 mil e cobra taxa para liberar",d:"Brasil • 28/12/2026",s:"Criminosos mandam mensagem por WhatsApp, SMS ou rede social dizendo que o CNPJ tem resgate ou crédito de até R$ 5 mil a receber. Quem clica é levado a entregar dados bancários ou pagar 'taxa de intermediação'. O Sebrae avisa: não há cadastro aberto para Pix MEI, o programa só começa em 2027, e crédito oficial nunca cobra taxa antecipada por Pix. Desconfie de link com pendência urgente no CNPJ e emita o DAS só no Portal do Empreendedor ou no App MEI.",f:"Agência Sebrae de Notícias (ASN Nacional), via Marca Legal",u:"https://marcalegal.com.br/ultimas-noticias/saiba-como-se-proteger-de-golpes-com-falso-pix-mei-e-cobrancas-indevidas/"},
-{t:"Mega da Virada: sites e bolões falsos roubam Pix e dados",d:"Brasil • alerta da Caixa de novembro/2026, apostas até 31/12/2026",s:"Site clonado, bolão vendido por mensagem, falso prêmio e falso atendente usam a Mega da Virada para pedir Pix, senha e código. Aposta só em lotérica, app Loterias CAIXA, Internet Banking ou portal oficial da Caixa; ninguém cobra taxa para liberar prêmio. Apostas encerram às 22h de 31/12/2026.",f:"CAIXA Notícias",u:"https://caixanoticias.caixa.gov.br/Paginas/Not%C3%ADcias/2026/11-NOVEMBRO/Mega-da-Virada-2026-saiba-identificar-sites-falsos-boloes-suspeitos-e-outros-golpes-digitais-.aspx"},
-{t:"Falso advogado usa IA para simular audiência por vídeo",d:"Arapiraca – AL, Brasil • 24/12/2026",s:"Criminosos usam dados reais do processo e inteligência artificial para imitar imagem e voz numa audiência falsa, dizem que a decisão foi favorável e cobram taxas para liberar o dinheiro. Ver rosto e ouvir voz na chamada não prova nada: desligue e confirme com seu advogado pelo número que você já tinha.",f:"Gazetaweb, reproduzido pela Rádio Vitório FM",u:"https://vitoriofm.com.br/criminosos-usam-inteligencia-artificial-para-simular-audiencias-e-aplicar-golpes-em-alagoas/"},
-{t:"STJ alerta para o golpe do falso atendimento judicial",d:"Brasil • 23/12/2026",s:"O STJ não atende pelo WhatsApp, não procura partes de processo e não pede pagamento, senha ou dado pessoal. Pedido de dinheiro para liberar valor de processo é golpe.",f:"STJ (Superior Tribunal de Justiça)",u:"https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/23122026-STJ-alerta-para-o-golpe-do-falso-atendimento-judicial.aspx"}];
+{t:"Mulher perde R$ 7.391 no golpe da falsa advogada em Grandes Rios",d:"Grandes Rios – PR • 29/12/2026",iso:"2026-12-29",s:"Golpistas se passaram pela advogada da vítima e pela sócia dela, pediram transferência entre contas da própria vítima e depois fizeram dois Pix, de R$ 500 e R$ 6.891. Advogado de verdade não pede para mexer em conta por telefone: desligue e ligue no número que você já conhece.",f:"Blog do Berimbau",u:"https://blogdoberimbau.com/grandes-rios-mulher-perde-mais-de-r-7-mil-no-golpe-do-falso-advogado/"},
+{t:"Falso 'Pix MEI' promete até R$ 5 mil e cobra taxa para liberar",d:"Brasil • 28/12/2026",iso:"2026-12-28",s:"Criminosos mandam mensagem por WhatsApp, SMS ou rede social dizendo que o CNPJ tem resgate ou crédito de até R$ 5 mil a receber. Quem clica é levado a entregar dados bancários ou pagar 'taxa de intermediação'. O Sebrae avisa: não há cadastro aberto para Pix MEI, o programa só começa em 2027, e crédito oficial nunca cobra taxa antecipada por Pix. Desconfie de link com pendência urgente no CNPJ e emita o DAS só no Portal do Empreendedor ou no App MEI.",f:"Agência Sebrae de Notícias (ASN Nacional), via Marca Legal",u:"https://marcalegal.com.br/ultimas-noticias/saiba-como-se-proteger-de-golpes-com-falso-pix-mei-e-cobrancas-indevidas/"},
+{t:"Falso advogado usa IA para simular audiência por vídeo",d:"Arapiraca – AL, Brasil • 24/12/2026",iso:"2026-12-24",s:"Criminosos usam dados reais do processo e inteligência artificial para imitar imagem e voz numa audiência falsa, dizem que a decisão foi favorável e cobram taxas para liberar o dinheiro. Ver rosto e ouvir voz na chamada não prova nada: desligue e confirme com seu advogado pelo número que você já tinha.",f:"Gazetaweb, reproduzido pela Rádio Vitório FM",u:"https://vitoriofm.com.br/criminosos-usam-inteligencia-artificial-para-simular-audiencias-e-aplicar-golpes-em-alagoas/"},
+{t:"STJ alerta para o golpe do falso atendimento judicial",d:"Brasil • 23/12/2026",iso:"2026-12-23",s:"O STJ não atende pelo WhatsApp, não procura partes de processo e não pede pagamento, senha ou dado pessoal. Pedido de dinheiro para liberar valor de processo é golpe.",f:"STJ (Superior Tribunal de Justiça)",u:"https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/23122026-STJ-alerta-para-o-golpe-do-falso-atendimento-judicial.aspx"}];
 var GOV="https://www.gov.br/mj/pt-br/assuntos/alianca-nacional-de-combate-a-fraudes-bancarias-digitais/glossario_final_iniciativa_1-8_v10.pdf";
 var LIB=[
 ["Bilhete premiado","“Achei um bilhete premiado, mas não posso sacar. Me ajuda e a gente divide?”","Desconhecido com prêmio e pressa, pedindo saque ou Pix como garantia.","Não saque nada. Afaste-se e ligue 190 se insistirem.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
@@ -128,52 +129,150 @@ var LIB=[
 ["Voz clonada","Áudio com a voz do filho, amigo ou advogado pedindo dinheiro.","Voz igual não prova mais quem é. Número diferente e pressa denunciam.","Ligue de volta no número conhecido e pergunte a palavra secreta.","Giro67 — golpes em MS em 2026","https://giro67.com.br/da-voz-clonada-aos-falsos-advogados-golpes-deixaram-milhoes-em-prejuizo-em-ms/"],
 ["Falso sorteio / prêmio","“Você ganhou! Pague só a taxa para receber.”","Prêmio sem participar e taxa para liberar.","Não pague. Prêmio de verdade não cobra para entregar.","Glossário de Fraudes — Ministério da Justiça/Febraban",GOV],
 ["Encomenda / taxa falsa","“Sua encomenda foi retida. Pague a taxa neste link.”","Correios e Receita não cobram taxa por link de mensagem.","Confira só no aplicativo ou site oficial dos Correios, digitado por você.","ESET — golpe da taxa de liberação","https://www.eset.com/blog/pt/casa/seguranca-digital/golpe-taxa-liberacao-sites-falsos-cobram-pix-encomenda/"]];
-var QUESTIONS=["Pediu dinheiro, Pix, boleto ou pagamento com pressa?","Veio de número novo ou desconhecido, mesmo com foto conhecida?","Pediu para você NÃO ligar para a pessoa, banco ou advogado?","Tem link para clicar, baixar aplicativo ou compartilhar a tela?","Pediu senha, código que chegou no celular ou dado do cartão?","Prometeu prêmio, dinheiro liberado ou vantagem boa demais?","Ameaçou você: conta bloqueada, nome sujo, prisão ou perder algo hoje?"];
-var FAM="Família, combinamos assim: antes de qualquer Pix pedido por mensagem, a gente LIGA para o número antigo e confirma. Nossa palavra secreta é: ________. Se pedirem pressa, segredo ou link, é golpe. Antes do Pix, liga pra família. — Liga Antes";
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function card(x){return '<div class="card"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.d)+'</p><p>'+esc(x.s)+'</p><p class="src">Fonte: <b>'+esc(x.f)+'</b><br><a target="_blank" rel="noopener" href="'+x.u+'">Ler a matéria&nbsp;→</a></p></div>'}
-document.getElementById('weekLocal').innerHTML=WEEK_LOCAL.map(card).join('');
-document.getElementById('weekBr').innerHTML=WEEK_BR.map(card).join('');
-document.getElementById('lib').innerHTML=LIB.map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p><b>Frase típica:</b> '+x[1]+'</p><p><b>Sinal de alerta:</b> '+x[2]+'</p><p><b>O que fazer:</b> '+x[3]+'</p><p class="src">Fonte: <b>'+x[4]+'</b><br><a target="_blank" rel="noopener" href="'+x[5]+'">Ver a fonte&nbsp;→</a></p></div>'}).join('');
+var QUESTIONS=[
+{t:"Pediu dinheiro, Pix, boleto ou pagamento?",c:0},
+{t:"Veio de número novo ou desconhecido, mesmo com foto ou voz conhecida?",c:0},
+{t:"Pediu segredo, ou para você não ligar para a pessoa, banco, advogado ou polícia?",c:1},
+{t:"Tem link para clicar, baixar aplicativo, escanear QR ou compartilhar a tela?",c:1},
+{t:"Pediu senha, código que chegou no celular, dado do cartão, documento ou selfie?",c:1},
+{t:"Prometeu prêmio, dinheiro liberado, emprego fácil ou vantagem boa demais?",c:0},
+{t:"Ameaçou você, pediu pressa, ou marcou encontro em lugar isolado?",c:1}];
+var FAM="Família, pacto nosso: pediu Pix ou boleto por mensagem, ninguém paga sem ligar para o número que já tinha salvo e confirmar com a nossa palavra secreta, combinada pessoalmente (não escrevam a palavra aqui). Pressa, segredo, link, senha ou código: pare, é sinal de golpe. Antes do Pix, liga pra família: "+CANON;
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function safeUrl(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:"#"}catch(e){return "#"}}
+function idadeDias(x){if(!x.iso)return 999;var d=new Date(x.iso+'T12:00:00');var hoje=new Date();hoje.setHours(12,0,0,0);return Math.round((hoje-d)/86400000)}
+function card(x){var n=idadeDias(x);var quando=n<0?'data futura':(n===0?'hoje':(n===1?'há 1 dia':'há '+n+' dias'));return '<div class="card"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.d)+' • '+quando+'</p><p>'+esc(x.s)+'</p><p class="src">Fonte: <b>'+esc(x.f)+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x.u))+'" aria-label="Ler a matéria: '+esc(x.t)+' (abre em outra aba)">Ler a matéria →</a></p></div>'}
+function renderWeek(id,lista){var ok=lista.filter(function(x){var n=idadeDias(x);return n>=0&&n<=30}).sort(function(a,b){return idadeDias(a)-idadeDias(b)});var el=document.getElementById(id);if(!ok.length){el.innerHTML='<div class="card"><p><b>Nenhum alerta novo nesta versão.</b> Veja os golpes mais comuns na Biblioteca.</p></div>';return}el.innerHTML=ok.map(card).join('')}
+renderWeek('weekLocal',WEEK_LOCAL);renderWeek('weekBr',WEEK_BR);
+(function(){var todos=WEEK_LOCAL.concat(WEEK_BR).filter(function(x){return idadeDias(x)>=0});var novo=Math.min.apply(null,todos.map(idadeDias));var el=document.getElementById('weekMeta');var base='Casos selecionados de fontes seguras e checadas, com resumo próprio, fonte nomeada, data e link para a matéria em cada item. Item com mais de 30 dias sai desta lista sozinho — nada é reembalado como novo.';el.textContent=(novo>7?'Sem caso novo confirmado há '+novo+' dias nesta versão. ':'')+base})();
+document.getElementById('lib').innerHTML=LIB.map(function(x){return '<div class="card"><h3>'+esc(x[0])+'</h3><p><b>Frase típica:</b> '+esc(x[1])+'</p><p><b>Sinal de alerta:</b> '+esc(x[2])+'</p><p><b>O que fazer:</b> '+esc(x[3])+'</p><p class="src">Fonte: <b>'+esc(x[4])+'</b><br><a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(x[5]))+'" aria-label="Ver a fonte de '+esc(x[0])+' (abre em outra aba)">Ver a fonte →</a></p></div>'}).join('');
 document.getElementById('famText').textContent=FAM;
 document.getElementById('wa').href="https://wa.me/?text="+encodeURIComponent(FAM);
 var cur='home',qi=0,ans=[];
-function go(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});var s=document.getElementById(id);s.classList.add('on');cur=id;window.scrollTo(0,0);stopVoice();var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}if(id==='about')mostrarContador()}
-function mostrarContador(){var el=document.getElementById('contadorLocal');if(!el)return;var n=0;try{n=+localStorage.getItem('ligaAntesVerificacoes')||0}catch(e){}el.textContent='Verificações concluídas neste aparelho até agora: '+n+'.'}
+var SCREENS=['home','check','week','family','fell','library','about','train'];
+function go(id,push){if(SCREENS.indexOf(id)<0)id='home';var s=document.getElementById(id);if(!s)return;document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});s.classList.add('on');cur=id;stopVoice();window.scrollTo(0,0);if(push!==false){try{history.pushState(null,'','#'+id)}catch(e){}}
+ var h=s.querySelector('h2');if(h){h.focus({preventScroll:true})}else{document.getElementById('main').focus({preventScroll:true})}
+ if(id==='about')mostrarContador();if(id!=='check'){var a=document.getElementById('analise');if(a)a.innerHTML=''}}
+window.addEventListener('popstate',function(){var id=location.hash.replace('#','');go(SCREENS.indexOf(id)>=0?id:'home',false)});
+window.addEventListener('hashchange',function(){var id=location.hash.replace('#','');if(SCREENS.indexOf(id)>=0&&id!==cur)go(id,false)});
+function mostrarContador(){var el=document.getElementById('contadorLocal');if(!el)return;var n=0;try{n=+localStorage.getItem('ligaAntesVerificacoes')||0}catch(e){}el.textContent='Verificações concluídas neste aparelho: '+n+'.'}
+function apagarContador(){try{localStorage.removeItem('ligaAntesVerificacoes')}catch(e){}mostrarContador()}
 function contarVerificacao(){try{var n=(+localStorage.getItem('ligaAntesVerificacoes')||0)+1;localStorage.setItem('ligaAntesVerificacoes',String(n))}catch(e){}}
+function clearMsg(){document.getElementById('msg').value='';document.getElementById('analise').innerHTML='';document.getElementById('msgWarn').textContent='Não cole senha nem código.'}
+function msgEdit(){document.getElementById('analise').innerHTML='';var v=document.getElementById('msg').value;document.getElementById('msgWarn').textContent=v.length>=5000?'Texto cortado em 5.000 letras — analise também o final da mensagem, separado.':'Não cole senha nem código. ('+v.length+'/5000)'}
+window.addEventListener('pagehide',function(){var m=document.getElementById('msg');if(m)m.value='';var a=document.getElementById('analise');if(a)a.innerHTML=''});
+function toggleFont(){var on=document.body.classList.toggle('bigfont');document.getElementById('fontBtn').setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('ligaAntesLetraMaior',on?'1':'0')}catch(e){}}
+try{if(localStorage.getItem('ligaAntesLetraMaior')==='1'){document.body.classList.add('bigfont');document.getElementById('fontBtn').setAttribute('aria-pressed','true')}}catch(e){}
+/* ===== Detector: regras duras, sem verde ===== */
+function norm(t){t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u200b-\u200f\ufeff]/g,'');
+ var homo={'а':'a','е':'e','і':'i','о':'o','р':'p','с':'c','х':'x','у':'y','ѕ':'s','һ':'h','ј':'j','α':'a','ο':'o','ρ':'p','χ':'x','ν':'v','τ':'t'};
+ t=t.split('').map(function(c){return homo[c]||c}).join('');
+ t=t.replace(/\b(?=[a-z0-9]*[a-z])[a-z0-9]+\b/g,function(w){return w.replace(/3/g,'e').replace(/4/g,'a').replace(/0/g,'o').replace(/1/g,'i')});
+ t=t.replace(/([a-z])\1{2,}/g,'$1$1').replace(/p\s*\.\s*i\s*\.\s*x/g,'pix').replace(/\bp\s+i\s+x\b/g,'pix');
+ return t}
+var CRIT=[
+[/\b(senha|token|cvv|pin)\b/,'Pede senha ou código — ninguém sério pede isso por mensagem'],
+[/\bcodigo\b|os (6|seis) numeros|numero que chegou/,'Pede código — código nunca se passa para ninguém'],
+[/compartilh\w* (a |sua )?tela|acesso remoto|anydesk|teamviewer/,'Pede compartilhar a tela ou acesso remoto'],
+[/\.apk\b|\.exe\b|instal\w+ (esse|este|o) (app|aplicativo)|baix\w+ (esse|este|o) (app|aplicativo)/,'Pede instalar aplicativo fora da loja oficial'],
+[/qr ?code[^.]{0,40}(pag|autoriz|pix|confirm)|escane\w+ o qr[^.]{0,40}(pag|autoriz|pix|confirm)|pix copia e cola|copia e cola[^.]{0,30}(pix|pag)/,'Usa QR ou Pix copia-e-cola para pagar/autorizar'],
+[/selfie[^.]{0,40}(banco|conta|beneficio|confirm|valid)|foto do (documento|rg|cnh)|biometria/,'Pede selfie, documento ou biometria para banco/benefício'],
+[/nao desliga|fica na linha|nao cham\w+ (a )?(policia|familia|ninguem)|nao avisa/,'Manda não desligar ou não chamar ajuda'],
+[/conta segura|transfir\w* para (outra|a) conta/,'Manda transferir para “conta segura”'],
+[/vem sozinho|encontro (no|em) (posto|local isolado)|lugar isolado/,'Marca encontro isolado ou pede ir sozinho'],
+[/sequestr\w*|seu (filho|filha|neto|neta|marido|esposa)[^.]{0,40}(preso|sequestrado|hospital|acidente)|sem chamar (ninguem|a policia|a familia)/,'Ameaça ou sequestro de familiar — ligue 190 e para a família'],
+[/foto do cartao|cartao frente e verso|frente e verso do cartao/,'Pede foto do cartão — nunca mande'],
+[/baix\w+ (o |esse |este )?arquivo|abre? (o |esse )?arquivo que (te )?(mandei|enviei)/,'Pede baixar ou abrir arquivo enviado']];
 var SINAIS=[
-[/\b(pix|transfer[êe]ncia|transfira|dep[óo]sito|deposite|boleto|pagamento|pague|pagar|taxa)\b/i,'Pede dinheiro ou pagamento'],
-[/\b(urgente|agora|hoje|imediatamente|antes que|prazo|vence|expira|[úu]ltima chance)\b/i,'Pressa para decidir sem pensar'],
-[/\b(senha|c[óo]digo (de )?(verifica|confirma)|token|n[úu]mero do cart[ãa]o|cvv)\b/i,'Pede senha, código ou dado do cartão — banco e empresa séria não pedem isso por mensagem'],
-[/https?:\/\/|www\.|bit\.ly|tinyurl|\.xyz\b|\.top\b|\.click\b/i,'Tem link para clicar — não clique; abra você o aplicativo ou site oficial'],
-[/\b(pr[êe]mio|sorteio|ganhou|contemplad|bilhete premiado|resgate|liberar o dinheiro|taxa para liberar)\b/i,'Promete prêmio ou dinheiro liberado, geralmente cobrando taxa antes'],
-[/\b(troquei de n[úu]mero|novo n[úu]mero|salva esse n[úu]mero|sou eu,? (m[ãa]e|pai))\b/i,'Diz que trocou de número — clássico do falso parente'],
-[/\b(n[ãa]o liga|n[ãa]o conta|n[ãa]o fala (pra|para)|segredo|s[óo] entre n[óo]s)\b/i,'Pede segredo ou para não ligar — sinal forte de golpe'],
-[/\b(conta (bloqueada|invadida|suspensa)|nome sujo|pris[ãa]o|processo|advogado|aud[ií]ncia|decis[ãa]o favor[áa]vel)\b/i,'Usa medo: conta bloqueada, processo ou advogado'],
-[/\b(compartilhar a tela|instalar|baixar o aplicativo|acesso remoto|anydesk|teamviewer)\b/i,'Pede instalar aplicativo ou compartilhar a tela'],
-[/\b(cpf|dados banc[áa]rios|chave pix de|empr[ée]stimo (aprovado|liberado)|cr[ée]dito aprovado)\b/i,'Pede dado pessoal/bancário ou promete crédito fácil']];
-function analisarTexto(txt){var achados=[];SINAIS.forEach(function(s){if(s[0].test(txt))achados.push(s[1])});return achados}
+[/\b(pix|transfer\w*|deposit\w*|boleto|pag\w*|adianta\w*|emprest\w*|chave)\b/,'Pede dinheiro ou pagamento',2],
+[/r\$\s*\d|\b\d{3,}\s*(reais|mil)\b/,'Fala em valor em dinheiro',1],
+[/\b(urgente|agora|hoje|imediatamente|ultima chance|expira|vence hoje)\b/,'Pressa para decidir sem pensar',1],
+[/https?:\/\/|www\.|bit\.ly|tinyurl|\b[a-z0-9-]+\.(com|net|org|xyz|top|click|site|online|bet|gov|br)(\.br)?\b/,'Tem link para clicar — não clique; abra você o aplicativo oficial',2],
+[/\b(premio|sorteio|ganhou|ganhador|bilhete premiado|premiado|contemplad\w*|cashback|resgate|valores esquecidos)\b/,'Promete prêmio ou dinheiro a receber',2],
+[/\b(troquei de numero|mudei de (celular|numero)|outro numero|novo numero|perdi (meu|o) (celular|aparelho)|quebrei o (celular|carro)|telefone estragou|salva esse numero)\b/,'Diz que trocou de número ou de aparelho',2],
+[/\b(nao liga|nao conta|nao fala (pra|para)|segredo|so entre nos)\b/,'Pede segredo ou para não ligar',2],
+[/\b(conta (bloqueada|invadida|suspensa)|movimentacao suspeita|nome sujo|negativad\w*|beneficio (sera )?cancelado|prisao)\b/,'Usa medo: conta, benefício ou nome sujo',2],
+[/\b(advogado|alvara|custas|honorarios|guia de liberacao|audiencia|processo)\b/,'Fala de processo, advogado ou taxa para liberar',1],
+[/\b(cpf|dados bancarios|dados do cartao|chave pix)\b/,'Pede dado pessoal ou bancário',2],
+[/\b(credito|emprestimo) (pre[- ]?)?aprovad\w*|sem consulta|garantia de|seguro prestamista|caucao\b/,'Promete crédito fácil ou pede garantia antes',2],
+[/\b(encomenda|alfandega|correios|reagend\w* (a )?entrega|taxa de liberacao)\b/,'Fala de encomenda ou taxa de entrega',1],
+[/\b(frete|cnh|kit uniforme|recarga|comissao|tarefa (paga|remunerada))\b/,'Frete, emprego ou tarefa com pedido estranho',1],
+[/\b0800\b/,'Traz número 0800 na mensagem para você ligar de volta',1],
+[/clic\w+[^.]{0,30}link|clique aqui|toque no link/,'Manda clicar em link',2],
+[/(atualiz\w*|confirm\w*|valid\w*)[^.]{0,30}(cadastro|dados|conta)|cadastro[^.]{0,20}(pendente|desatualizado)/,'Manda atualizar ou confirmar cadastro/dados',2],
+[/conta (sera|foi|esta|vai ser) (bloqueada|suspensa|cancelada)/,'Ameaça bloquear a conta',2]];
+function analisarTexto(txt){
+ var t=norm(txt),crit=[],sinais=[],score=0;
+ var educativo=/nunca (compartilh|passe|informe)|cuidado[:!]|alerta de golpe|nao (passe|compartilhe|informe) (a |sua |esse |este )?(senha|codigo)|codigo de (acesso|verificacao) e \d|seu codigo e \d/.test(t);
+ CRIT.forEach(function(c){if(c[0].test(t))crit.push(c[1])});
+ SINAIS.forEach(function(s){if(s[0].test(t)){sinais.push(s[1]);score+=s[2]}});
+ if(educativo&&!/https?:\/\/|www\.|pix|chave|boleto|manda|paga|deposit|transfir|valor|r\$/.test(t)){crit=[];sinais=[];score=0}
+ var novoNumero=/troquei (de )?numero|mudei de|outro numero|numero novo|novo numero|perdi (meu|o)|quebrei/.test(t);
+ var dinheiro=/pix|manda|deposit|pag|boleto|chave|r\$|dinheiro|emprest|transfer|valor/.test(t);
+ var autoridade=/banco|advogado|correios|inss|receita|gov|caixa|defensoria/.test(t);
+ var link=/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|xyz|top|click|site|online|bet|gov|br)(\.br)?\b/.test(t);
+ if(/manda\w*[^.]{0,30}(pix|chave|dinheiro|valor|\d)/.test(t)&&sinais.indexOf('Pede dinheiro ou pagamento')<0){sinais.push('Pede mandar dinheiro');score+=2}
+ var combo=(novoNumero&&dinheiro)||(autoridade&&(link||dinheiro))||(/premio|ganhou|credito|emprestimo/.test(t)&&(dinheiro||link))||(/mae|pai|filha|filho|hospital/.test(t)&&/conta do|chave de|amigo|mecanico|vizinha/.test(t)&&dinheiro)||(/alvara|custas|guia de liberacao|recolha/.test(t))||(/honorarios/.test(t)&&dinheiro&&(/urgente|agora|hoje|chave|link|http/.test(t)))||(/frete|emprego|vaga/.test(t)&&/cnh|documento|kit|recarga|sozinho/.test(t))||(/credito|emprestimo/.test(t)&&/garantia|prestamista|caucao|taxa/.test(t))||(/investimento|dobra|lucro garantido|retorno garantido/.test(t)&&dinheiro)||(/perdi|perdeu|quebrei|hospital|carro/.test(t)&&/conta d|chave d|vizinha|amigo|mecanico/.test(t)&&/manda|deposit|transfir|\d{3,}/.test(t));
+ return {crit:crit,sinais:sinais,score:score,combo:combo}}
+function vereditoHTML(nivel,titulo,lista){
+ var cls=nivel==='r'?'r':(nivel==='y'?'y':'n');
+ return '<div class="sem '+cls+'" role="status">'+titulo+'</div>'
+ +(lista&&lista.length?'<div class="card"><b>Sinais encontrados:</b><ul>'+lista.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul></div>':'')
+ +'<p><b>Antes de pagar, clicar ou ir a encontro:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número nem o link da mensagem.</p>'
+ +'<p><a class="big blue" href="tel:"><span class="ico" aria-hidden="true">📞</span><span>Ligar para alguém da família<small>Abre o discador do celular</small></span></a></p>'}
 function analisarMsg(){var txt=document.getElementById('msg').value.trim();var box=document.getElementById('analise');
- if(!txt){box.innerHTML='<div class="card"><b>Cole a mensagem primeiro</b> — ou responda direto as 7 perguntas abaixo.</div>';return}
- var achados=analisarTexto(txt);contarVerificacao();
- var cls=achados.length>=3?'r':(achados.length>=1?'y':'g');
- var titulo=achados.length>=3?'🔴 PARE. Vários sinais de golpe nesta mensagem.':(achados.length>=1?'🟡 CUIDADO. Tem sinal de golpe nesta mensagem.':'🟢 Nenhum sinal conhecido encontrado — mas isso NÃO garante que é seguro.');
- box.innerHTML='<div class="sem '+cls+'">'+titulo+'</div>'+(achados.length?'<div class="card"><b>Sinais encontrados no texto:</b><ul>'+achados.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></div>':'')
- +'<p><b>Antes de pagar ou clicar:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número nem o link da mensagem. Análise feita só neste aparelho, por regras de palavras — ela ajuda, não decide por você.</p>';}
+ if(!txt){box.innerHTML='<div class="card"><b>Cole a mensagem primeiro</b> — ou responda as 7 perguntas acima.</div>';return}
+ var r=analisarTexto(txt);contarVerificacao();
+ if(r.crit.length||r.combo||r.score>=5){box.innerHTML=vereditoHTML('r','🔴 PARE. Não pague. Sinais fortes de golpe.',r.crit.concat(r.sinais))}
+ else if(r.score>=2){box.innerHTML=vereditoHTML('y','🟡 CUIDADO. Tem sinal de golpe. Não pague sem ligar antes.',r.sinais)}
+ else{box.innerHTML=vereditoHTML('n','⚪ Nenhum sinal conhecido no texto. Isso NÃO garante que é seguro.',[])}
+ var vv=box.querySelector('.sem');if(vv){vv.setAttribute('tabindex','-1');vv.focus({preventScroll:true})}box.scrollIntoView({block:'nearest'})}
 function startQ(){qi=0;ans=[];showQ()}
-function showQ(){var b=document.getElementById('qbox');b.scrollIntoView({behavior:'smooth',block:'start'});
- if(qi>=QUESTIONS.length){var y=ans.filter(Boolean).length,cls=y>=3?'r':(y>=1?'y':'g'),t=y>=3?'🔴 PARE. Isso tem cara de golpe.':(y>=1?'🟡 CUIDADO. Tem sinal de golpe.':'🟢 Nenhum sinal nas respostas — mas isso não garante que é seguro.');
-  contarVerificacao();b.innerHTML='<div class="sem '+cls+'" role="status">'+t+'</div><p><b>Antes de pagar:</b> ligue para a pessoa, banco ou advogado pelo número que você já conhece. Não use o número da mensagem.</p><div class="row"><button class="dark" onclick="startQ()">Refazer</button><button class="light" onclick="go(\'family\')">Avisar família</button></div>';return}
- b.innerHTML='<p class="meta">Pergunta '+(qi+1)+' de 7</p><p class="q">'+QUESTIONS[qi]+'</p><div class="yn"><button class="red" onclick="answer(true)">SIM</button><button class="green" onclick="answer(false)">NÃO</button></div>'+(qi>0?'<button class="light" style="margin-top:14px" onclick="qi--;ans.pop();showQ()">← Voltar pergunta</button>':'')}
+function showQ(){var b=document.getElementById('qbox');
+ if(qi>=QUESTIONS.length){var sim=ans.filter(function(a){return a==='sim'}).length;
+  var critSim=ans.some(function(a,i){return a==='sim'&&QUESTIONS[i].c});
+  var naoSei=ans.filter(function(a){return a==='naosei'}).length;contarVerificacao();
+  if(critSim||sim>=2||naoSei>=4)b.innerHTML=vereditoHTML('r','🔴 PARE. Não pague. Isso tem cara de golpe.',[]);
+  else if(sim===1||naoSei>=1)b.innerHTML=vereditoHTML('y','🟡 CUIDADO. Tem sinal de golpe ou dúvida. Não pague sem ligar antes.',[]);
+  else b.innerHTML=vereditoHTML('n','⚪ Nenhum sinal nas respostas. Isso NÃO garante que é seguro.',[]);
+  b.innerHTML+='<div class="row"><button class="dark" onclick="startQ()">Refazer</button><button class="light" onclick="go(\'family\')">Avisar família</button></div>';
+  var v=b.querySelector('.sem');if(v){v.setAttribute('tabindex','-1');v.focus({preventScroll:true})}return}
+ b.innerHTML='<p class="meta">Pergunta '+(qi+1)+' de 7</p><p class="q" tabindex="-1" id="qText">'+esc(QUESTIONS[qi].t)+'</p>'
+ +'<div class="yn"><button class="red" onclick="answer(\'sim\')">SIM</button><button class="dark" onclick="answer(\'nao\')">NÃO</button>'
+ +'<button class="light unsure" onclick="answer(\'naosei\')">NÃO SEI</button></div>'
+ +(qi>0?'<button class="light" style="margin-top:14px" onclick="qi--;ans.pop();showQ()">← Voltar pergunta</button>':'');
+ var q=document.getElementById('qText');if(q)q.focus({preventScroll:true});
+ b.scrollIntoView({block:'start'})}
 function answer(v){ans.push(v);qi++;showQ()}
-function famMsg(t){var m=document.getElementById('famMsg');m.textContent=t;m.style.display='block';m.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function famMsg(t){var m=document.getElementById('famMsg');m.textContent=t;m.style.display='block'}
 function copyText(text,done,fail){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text,done,fail)})}else{fallbackCopy(text,done,fail)}}
 function copyFam(btn){copyText(FAM,function(){famMsg('✓ Texto copiado. Cole no WhatsApp da família.');if(btn){btn.textContent='Copiado ✓';setTimeout(function(){btn.textContent='Copiar texto'},3000)}},function(){famMsg('Não consegui copiar sozinho. Segure o texto acima com o dedo e toque em Copiar.')})}
 function fallbackCopy(text,done,fail){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(ok){done()}else if(fail){fail()}}
-function shareFam(btn){if(navigator.share){navigator.share({title:'Liga Antes',text:FAM}).then(function(){famMsg('✓ Pronto!')}).catch(function(e){if(e&&e.name==='AbortError'){famMsg('Compartilhar cancelado. Use o botão verde do WhatsApp ou Copiar texto.')}else{copyFam(null)}})}else{copyFam(null)}}
+function shareFam(){if(navigator.share){navigator.share({title:'Liga Antes',text:FAM}).then(function(){famMsg('✓ Pronto!')}).catch(function(e){if(e&&e.name==='AbortError'){famMsg('Compartilhar cancelado. Use o botão verde do WhatsApp ou Copiar texto.')}else{copyFam(null)}})}else{copyFam(null)}}
 var speaking=false;
-function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;var b=document.getElementById('voiceBtn');b.textContent='🔊 Ouvir esta página';b.setAttribute('aria-pressed','false')}
-function toggleVoice(){if(speaking){stopVoice();return}if(!window.speechSynthesis)return;
- document.getElementById('voiceBtn').setAttribute('aria-pressed','true');var txt=document.getElementById(cur).innerText;var u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.rate=.92;
- u.onend=stopVoice;speaking=true;document.getElementById('voiceBtn').textContent='⏹ Parar de ouvir';speechSynthesis.speak(u)}
+function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();speaking=false;var b=document.getElementById('voiceBtn');b.textContent='🔊 Ouvir esta tela';b.setAttribute('aria-pressed','false');document.getElementById('stopVoice').style.display='none'}
+function toggleVoice(){if(speaking){stopVoice();return}
+ if(!window.speechSynthesis){document.getElementById('voiceBtn').textContent='Voz não disponível neste aparelho';return}
+ var txt=document.getElementById(cur).innerText.replace(/[🛑💚🚨⚠️📚❓💬📞🔴🟡⚪→←]/g,'');
+ var partes=txt.split(/\.\s+/).filter(Boolean);speaking=true;
+ document.getElementById('voiceBtn').textContent='⏹ Parar de ouvir';document.getElementById('voiceBtn').setAttribute('aria-pressed','true');
+ document.getElementById('stopVoice').style.display='block';
+ partes.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';u.rate=.92;
+  try{var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('pt')===0&&v.localService});if(vs.length)u.voice=vs[0]}catch(e){}
+  if(i===partes.length-1){u.onend=stopVoice;u.onerror=stopVoice}speechSynthesis.speak(u)})}
+
+var TRAIN=[
+["Mãe, troquei de número. Faz um Pix urgente pra mim e não liga pro antigo.",1,"Número novo + Pix + segredo: ligue para o número antigo e pergunte a palavra secreta."],
+["Banco: sua conta será bloqueada. Confirme sua senha no link.",1,"Banco não pede senha nem link: desligue e ligue para o número atrás do cartão."],
+["Advogado: ganhou a causa. Pague a taxa hoje para liberar o dinheiro.",1,"Taxa para liberar valor é sinal clássico: ligue para seu advogado no número conhecido."],
+["INSS: faça a prova de vida clicando aqui e mandando selfie.",1,"Não clique nem mande selfie: confira só no aplicativo ou site oficial digitado por você."],
+["Loja: celular pela metade do preço, só Pix agora para reservar.",1,"Preço bom demais + Pix antecipado: não pague sem confirmar a loja por canal conhecido."],
+["Correios: encomenda retida. Pague a taxa neste link.",1,"Taxa por link de mensagem é golpe comum: confira no site oficial digitado por você."],
+["Comprovante enviado, mas o dinheiro não caiu. Entrega mesmo assim?",1,"Comprovante pode ser falso: só entregue quando o dinheiro cair na sua conta."],
+["Filha: mãe, domingo almoço aqui em casa, sem pressa. Te amo.",0,"Sem dinheiro, link, senha ou pressa: nenhum sinal conhecido. Mesmo assim, pedido de dinheiro sempre se confirma ligando."]];
+function renderTrain(){var el=document.getElementById('trainBox');el.innerHTML=TRAIN.map(function(x,i){return '<div class="card"><h3>Mensagem '+(i+1)+' de 8</h3><p>“'+esc(x[0])+'”</p><div class="row"><button class="dark" onclick="trainAns('+i+',1,this)">É golpe / parar</button><button class="light" onclick="trainAns('+i+',0,this)">Parece normal</button></div><p id="trainFb'+i+'" role="status" aria-live="polite"></p></div>'}).join('')}
+function trainAns(i,v,btn){var x=TRAIN[i];var ok=v===x[1];document.getElementById('trainFb'+i).innerHTML='<b>'+(ok?'Isso mesmo.':'Cuidado — reveja.')+'</b> '+esc(x[2])}
+renderTrain();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if(location.hash){var id0=location.hash.replace('#','');if(document.getElementById(id0))go(id0)}
 </script></body></html>
