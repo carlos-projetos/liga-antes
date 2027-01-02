@@ -14,6 +14,10 @@ Privacidade: sem cadastro, sem pedir senha/CPF/código e sem enviar a mensagem c
 
 Autoria: Carlos Eduardo Azevedo Rodrigues, Nova Andradina – MS. Licença de uso/replicação depende de decisão expressa do autor; sem licença escrita, todos os direitos reservados.
 
+## Projeto de campanha local — concluído, pronto para apresentar
+
+Documento completo do projeto **Liga Antes — campanha local em massa contra golpes digitais em Nova Andradina–MS** (folha destacável, funcionamento detalhado do aplicativo, região inteira incluindo Nova Casa Verde e assentamentos, tabela de recursos a cotar, piloto de 13 semanas, parte jurídica, troca de hospedagem ao assumir, acessibilidade, indicadores separados de acompanhamento e de resultado, anexo técnico com código-fonte completo comentado e modelos de fichas/relatórios): [`projeto/liga-antes-projeto-campanha-local-v5-2027-01-01.md`](projeto/liga-antes-projeto-campanha-local-v5-2027-01-01.md). Única exigência ao órgão que assumir: compromisso público de não trocar a autoria do projeto/aplicativo e não monetizar pelo aplicativo.
+
 ## Piloto publicado — 01/01/2027
 
 Decisão do autor: publicar como **piloto em Nova Andradina**; teste com idosos e famílias é **depois** do piloto no ar, acompanhado. Correções aplicadas nesta rodada: navegação que não quebra no link de pular, detector sem sinal morto por normalização, escapes e falso positivo corrigidos, corpus de regressão com matriz e falha automática, notícias com expiração automática em 30 dias, treino com 12 mensagens fictícias, offline/PWA e contraste. Projeto social, sem propaganda e sem monetização. No público, só fontes seguras e checadas, com fonte e link em cada caso.
